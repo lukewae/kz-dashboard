@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { formatFullTimestamp, formatRank, formatRelativeTime, formatTime, getPlayerRank, getRankColor, getRecordTimestamp, getTierInfo, resolveCanonicalTier, TIER_CONFIG } from "@/lib/format";
 import { KzMap, KzPlayer, KzRecord, Leaderboard, Mode, Tier } from "@/lib/types";
-import { getPlayerRecordsDirect } from "@/lib/clientCs2kz";
+import { getPlayerRecordsDirect, getProfileRanksDirect } from "@/lib/clientCs2kz";
 
 const TIERS_LIST: { level: number; key: Tier; short: string; label: string; color: string; rgb: string }[] = [
   { level: 1, key: "very-easy", short: "T1", label: "Very Easy", color: "rgb(134, 239, 172)", rgb: "134, 239, 172" },
@@ -57,7 +57,8 @@ export function ProfileBrowser({
   const [recordsLoading, setRecordsLoading] = useState(initialRecords.length === 0);
   const [recordsError, setRecordsError] = useState<string | null>(null);
   const [recordsReloadKey, setRecordsReloadKey] = useState(0);
-  const rankStats = { overallRank, wrLeaderboardRank };
+  const [rankStats, setRankStats] = useState({ overallRank, wrLeaderboardRank });
+  const [ranksLoading, setRanksLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
@@ -78,6 +79,22 @@ export function ProfileBrowser({
       active = false;
     };
   }, [steamId, mode, recordsReloadKey]);
+
+  useEffect(() => {
+    let active = true;
+    setRanksLoading(true);
+    getProfileRanksDirect(steamId, mode)
+      .then((ranks) => {
+        if (active) setRankStats(ranks);
+      })
+      .catch((error) => console.error("Failed to load profile ranks:", error))
+      .finally(() => {
+        if (active) setRanksLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [steamId, mode]);
 
   const rating = mode === "classic" ? player?.ckz_rating : player?.vnl_rating;
   const rankInfo = getPlayerRank(rating);
@@ -597,7 +614,7 @@ export function ProfileBrowser({
           <div className="stat-card">
             <span className="stat-label">Overall Rating Rank</span>
             <span className="stat-value" style={{ color: rankStats.overallRank ? rankInfo.color : "var(--text-subtle)" }}>
-              {rankStats.overallRank ? `#${rankStats.overallRank}` : "—"}
+              {ranksLoading ? "…" : rankStats.overallRank ? `#${rankStats.overallRank}` : "—"}
             </span>
             <span style={{ fontSize: "11px", color: "var(--text-subtle)", fontFamily: "monospace" }}>
               Global Leaderboard
@@ -608,7 +625,7 @@ export function ProfileBrowser({
           <div className="stat-card">
             <span className="stat-label">WR Leaderboard Rank</span>
             <span className="stat-value" style={{ color: rankStats.wrLeaderboardRank ? "rgb(250, 204, 21)" : "var(--text-subtle)" }}>
-              {rankStats.wrLeaderboardRank ? `#${rankStats.wrLeaderboardRank}` : "—"}
+              {ranksLoading ? "…" : rankStats.wrLeaderboardRank ? `#${rankStats.wrLeaderboardRank}` : "—"}
             </span>
             <span style={{ fontSize: "11px", color: "var(--text-subtle)", fontFamily: "monospace" }}>
               {stats.wrCount > 0 ? `${stats.wrCount} World Records` : "No World Records"}

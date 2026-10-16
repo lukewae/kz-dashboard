@@ -8,6 +8,7 @@ const API_BASE_URL = "https://api.cs2kz.org";
 const SUMMARY_TTL_MS = 5 * 60 * 1000;
 const RECORDS_TTL_MS = 10 * 60 * 1000;
 const AVATAR_TTL_MS = 24 * 60 * 60 * 1000;
+const RANKS_TTL_MS = 5 * 60 * 1000;
 const RECENT_WORLD_RECORDS_TTL_MS = 5 * 60 * 1000;
 const RECENT_WORLD_RECORDS_MAX_STALE_MS = 24 * 60 * 60 * 1000;
 
@@ -27,6 +28,11 @@ export interface TopWrPlayer {
   count: number;
 }
 
+export interface ProfileRanks {
+  overallRank: number | null;
+  wrLeaderboardRank: number | null;
+}
+
 const summaryCache = new Map<string, TimedValue<PlayerSummary>>();
 const summaryRequests = new Map<string, Promise<PlayerSummary>>();
 const recordsCache = new Map<string, TimedValue<KzRecord[]>>();
@@ -38,6 +44,8 @@ const leaderboardPlayersRequests = new Map<string, Promise<Page<KzPlayer>>>();
 const wrHoldersPageCache = new Map<string, TimedValue<Page<TopWrPlayer>>>();
 const wrHoldersPageRequests = new Map<string, Promise<Page<TopWrPlayer>>>();
 const avatarCache = new Map<string, TimedValue<string>>();
+const profileRanksCache = new Map<string, TimedValue<ProfileRanks>>();
+const profileRanksRequests = new Map<string, Promise<ProfileRanks>>();
 
 interface StoredRecentWorldRecords {
   savedAt: number;
@@ -47,6 +55,10 @@ interface StoredRecentWorldRecords {
 interface StoredPlayerRecords {
   savedAt: number;
   records: KzRecord[];
+}
+
+interface StoredProfileRanks extends ProfileRanks {
+  savedAt: number;
 }
 
 function getFresh<T>(cache: Map<string, TimedValue<T>>, key: string): T | null {
@@ -277,6 +289,65 @@ export function getWrHoldersPageDirect(
     .finally(() => wrHoldersPageRequests.delete(key));
 
   wrHoldersPageRequests.set(key, request);
+  return request;
+}
+
+export function getProfileRanksDirect(steamId: string, mode: Mode): Promise<ProfileRanks> {
+  const cleanId = sanitizeSteamId(steamId);
+  const key = `${cleanId}:${mode}`;
+  const cached = getFresh(profileRanksCache, key);
+  if (cached) return Promise.resolve(cached);
+
+  try {
+    const raw = sessionStorage.getItem(`profile-ranks:${key}`);
+    if (raw) {
+      const stored = JSON.parse(raw) as Partial<StoredProfileRanks>;
+      if (
+        typeof stored.savedAt === "number" &&
+        Date.now() - stored.savedAt <= RANKS_TTL_MS &&
+        (typeof stored.overallRank === "number" || stored.overallRank === null) &&
+        (typeof stored.wrLeaderboardRank === "number" || stored.wrLeaderboardRank === null)
+      ) {
+        const value = {
+          overallRank: stored.overallRank,
+          wrLeaderboardRank: stored.wrLeaderboardRank,
+        };
+        profileRanksCache.set(key, { value, expiresAt: stored.savedAt + RANKS_TTL_MS });
+        return Promise.resolve(value);
+      }
+      sessionStorage.removeItem(`profile-ranks:${key}`);
+    }
+  } catch {
+    // Session storage is optional; the shared server cache still applies.
+  }
+
+  const pending = profileRanksRequests.get(key);
+  if (pending) return pending;
+
+  const params = new URLSearchParams({ steamId: cleanId, mode });
+  const request = fetch(`/api/cs2kz/profile-ranks?${params.toString()}`, {
+    headers: { Accept: "application/json" },
+  })
+    .then(async (response) => {
+      if (!response.ok) throw new Error(`Profile ranks request failed (${response.status})`);
+      return response.json() as Promise<ProfileRanks>;
+    })
+    .then((value) => {
+      const savedAt = Date.now();
+      profileRanksCache.set(key, { value, expiresAt: savedAt + RANKS_TTL_MS });
+      try {
+        sessionStorage.setItem(
+          `profile-ranks:${key}`,
+          JSON.stringify({ ...value, savedAt } satisfies StoredProfileRanks)
+        );
+      } catch {
+        // Ignore unavailable or full session storage.
+      }
+      return value;
+    })
+    .finally(() => profileRanksRequests.delete(key));
+
+  profileRanksRequests.set(key, request);
   return request;
 }
 
