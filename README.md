@@ -1,63 +1,35 @@
 # KZ Dashboard
 
-A simple dashboard for Counter-Strike KZ stats, maps, records and player data.
+A dashboard for Counter-Strike 2 KZ. Browse maps and servers, check world records, and track player progress in Classic (CKZ) and Vanilla (VNL).
 
-Currently built around **CS2KZ**, with plans to add support for legacy **CS:GO KZ** and eventually turn it into a more complete all-in-one KZ panel.
+[Open the live dashboard](https://ckz-dashboard.vercel.app)
 
 ## Features
 
-- Browse CS2KZ maps and courses
-- Search and filter maps by tier
-- View map leaderboards and records
-- View player profiles and completion stats
-- Track unfinished maps and courses
-- Global rating leaderboard
-- World record leaderboard
-- Steam avatars and workshop map images
-- Responsive dark UI
+- Search maps and courses by tier with separate TP and Pro filters.
+- Compare course times, global ratings, and who holds the most world records.
+- View player profiles, personal bests, and completed or unfinished courses.
+- Find community servers and check who's playing.
 
-More features and CS:GO support are planned.
+## Screenshots
 
-## Tech
+### Maps directory
 
-- Next.js
-- TypeScript
-- React
-- CS2KZ API
+![Map browser with workshop previews and CKZ, VNL, TP, Pro, and tier filters](docs/screenshots/maps.jpg)
+
+### Leaderboards
+
+![Global player ratings and world record holder rankings side by side](docs/screenshots/leaderboards.jpg)
 
 ## Running locally
 
 ```bash
 git clone https://github.com/lukewae/kz-dashboard.git
 cd kz-dashboard
-npm install
+npm ci
 npm run dev
 ```
 
-Then open:
+Open [localhost:3000](http://localhost:3000). See [`.env.example`](.env.example) for optional Steam configuration.
 
-`http://localhost:3000`
-
-## Build
-
-```bash
-npm run build
-npm start
-```
-
-## API
-
-CS2 data currently comes from the public CS2KZ API:
-
-- https://api.cs2kz.org
-- https://docs.cs2kz.org/api/
-
-## Plans
-
-The goal is to keep expanding this into an all-in-one KZ dashboard, including:
-
-- CS:GO KZ support
-- More player stats
-- Better record and leaderboard tracking
-- More map information
-- Progression and comparison tools
+Built with Next.js and TypeScript. Game data comes from the [CS2KZ API](https://docs.cs2kz.org/api/).
