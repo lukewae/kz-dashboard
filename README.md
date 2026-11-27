@@ -13,6 +13,10 @@ A dashboard for Counter-Strike 2 KZ. Browse maps and servers, check world record
 
 ## Screenshots
 
+### Home dashboard
+
+![Personalized homepage with CKZ rating, map roulette, activity calendar, top runs, and map completion progress](docs/screenshots/home.jpg)
+
 ### Maps directory
 
 ![Map browser with workshop previews and CKZ, VNL, TP, Pro, and tier filters](docs/screenshots/maps.jpg)
