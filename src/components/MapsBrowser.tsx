@@ -365,8 +365,8 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
                   fontSize: "var(--type-small)",
                   fontWeight: 700,
                   border: `1px solid ${isSelected ? t.color : "var(--border)"}`,
-                  background: isSelected ? "#284260" : "rgba(255, 255, 255, 0.04)",
-                  color: isDisabled ? "var(--text-subtle)" : "#ffffff",
+                  background: isSelected ? "var(--selection)" : "rgba(var(--ink-rgb), 0.04)",
+                  color: isDisabled ? "var(--text-subtle)" : "var(--text)",
                   cursor: isDisabled ? "not-allowed" : "pointer",
                   opacity: isDisabled ? 0.35 : 1,
                   transition: "all 0.15s ease",
@@ -402,9 +402,9 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
                 fontSize: "var(--type-small)",
                 padding: "4px 10px",
                 fontWeight: 600,
-                background: includeUnranked ? "rgba(95, 153, 217, 0.2)" : "rgba(255, 255, 255, 0.04)",
+                background: includeUnranked ? "rgba(95, 153, 217, 0.2)" : "rgba(var(--ink-rgb), 0.04)",
                 borderColor: includeUnranked ? "var(--user-blue)" : "var(--border)",
-                color: includeUnranked ? "#ffffff" : "var(--text-subtle)",
+                color: includeUnranked ? "var(--text)" : "var(--text-subtle)",
                 transition: "all 0.15s ease",
               }}
             >
@@ -414,12 +414,11 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
                   width: "7px",
                   height: "7px",
                   borderRadius: "50%",
-                  backgroundColor: includeUnranked ? "var(--user-blue)" : "rgba(255, 255, 255, 0.2)",
-                  boxShadow: includeUnranked ? "0 0 6px rgba(95, 153, 217, 0.8)" : "none",
+                  backgroundColor: includeUnranked ? "var(--user-blue)" : "rgba(var(--ink-rgb), 0.2)",
                 }}
               />
               <span>{includeUnranked ? "Unranked Visible" : "Include Unranked"}</span>
-              <span style={{ fontSize: "var(--type-caption)", opacity: 0.75 }}>
+              <span style={{ fontSize: "var(--type-caption)" }}>
                 ({tierCourseCounts.unranked})
               </span>
             </button>
@@ -454,7 +453,7 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
       {/* 2. Results Count Header */}
       <div role="status" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 4px" }}>
         <span style={{ fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>
-          Showing <strong style={{ color: "#ffffff" }}>{filteredMaps.length}</strong> maps ({totalRankedTracks} ranked {mode === "vanilla" ? "Vanilla" : "Classic"} {runType.toUpperCase()} tracks)
+          Showing <strong style={{ color: "var(--text)" }}>{filteredMaps.length}</strong> maps ({totalRankedTracks} ranked {mode === "vanilla" ? "Vanilla" : "Classic"} {runType.toUpperCase()} tracks)
         </span>
       </div>
 
@@ -484,7 +483,7 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
           }}
         >
           <div style={{ fontSize: "28px", marginBottom: "8px" }}>🔍</div>
-          <h4 style={{ fontSize: "15px", color: "#ffffff", margin: "0 0 6px 0" }}>No maps matched your filter</h4>
+          <h4 style={{ fontSize: "15px", color: "var(--text)", margin: "0 0 6px 0" }}>No maps matched your filter</h4>
           <p style={{ fontSize: "var(--type-body)", margin: 0 }}>
             Try clearing selected tiers or adjusting your search keyword.
           </p>

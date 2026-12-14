@@ -36,7 +36,6 @@ export function MapArtwork({
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          boxShadow: "0 8px 24px rgba(0, 0, 0, 0.4)",
           ...style,
         }}
       >
@@ -82,7 +81,6 @@ export function MapArtwork({
         border: "1px solid var(--border)",
         borderRadius: "10px",
         overflow: "hidden",
-        boxShadow: "0 8px 24px rgba(0, 0, 0, 0.4)",
         position: "relative",
         ...style,
       }}

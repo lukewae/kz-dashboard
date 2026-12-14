@@ -36,14 +36,14 @@ export function getTierInfo(tier?: Tier | string | null) {
 }
 
 export function getRankColor(rank: number | null | undefined): string {
-  if (rank == null || !Number.isFinite(rank) || rank <= 0) return "#a1a1aa";
-  if (rank === 1) return "rgb(255, 215, 0)";   // Gold
-  if (rank === 2) return "rgb(203, 213, 225)"; // Silver
-  if (rank === 3) return "rgb(205, 127, 50)";  // Bronze
-  if (rank <= 10) return "rgb(239, 68, 68)";   // Top 10 Red
-  if (rank <= 20) return "rgb(236, 72, 153)";  // Top 20 Pink
-  if (rank <= 50) return "rgb(249, 115, 22)";  // Top 50 Orange
-  return "#a1a1aa";
+  if (rank == null || !Number.isFinite(rank) || rank <= 0) return "var(--text-muted)";
+  if (rank === 1) return "light-dark(color-mix(in srgb, rgb(255, 215, 0) 48%, #101620), rgb(255, 215, 0))";   // Gold
+  if (rank === 2) return "light-dark(color-mix(in srgb, rgb(203, 213, 225) 48%, #101620), rgb(203, 213, 225))"; // Silver
+  if (rank === 3) return "light-dark(color-mix(in srgb, rgb(205, 127, 50) 48%, #101620), rgb(205, 127, 50))";  // Bronze
+  if (rank <= 10) return "light-dark(color-mix(in srgb, rgb(239, 68, 68) 48%, #101620), rgb(239, 68, 68))";   // Top 10 Red
+  if (rank <= 20) return "light-dark(color-mix(in srgb, rgb(236, 72, 153) 48%, #101620), rgb(236, 72, 153))";  // Top 20 Pink
+  if (rank <= 50) return "light-dark(color-mix(in srgb, rgb(249, 115, 22) 48%, #101620), rgb(249, 115, 22))";  // Top 50 Orange
+  return "var(--text-muted)";
 }
 
 export function formatRank(rank: number | null | undefined): string {

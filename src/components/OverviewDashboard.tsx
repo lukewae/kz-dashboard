@@ -372,7 +372,7 @@ export function OverviewDashboard({
             )}
 
             <div style={{ display: "flex", flexDirection: "column", gap: "6px", minWidth: 0 }}>
-              <h1 style={{ fontSize: "32px", fontWeight: 400, margin: 0, color: "#ffffff", letterSpacing: "-0.015em" }}>
+              <h1 style={{ fontSize: "32px", fontWeight: 400, margin: 0, color: "var(--text)", letterSpacing: "-0.015em" }}>
                 Welcome back, <span style={{ fontWeight: 600 }}>{userName}</span>
               </h1>
 
@@ -381,11 +381,11 @@ export function OverviewDashboard({
                   <span
                     style={{
                       fontSize: "15px",
-                      color: `color-mix(in srgb, ${userRankInfo.color} 52%, white)`,
+                      color: `color-mix(in srgb, ${userRankInfo.color} 52%, var(--text))`,
                     }}
                   >
                     <span style={{ fontWeight: 700 }}>{formattedPoints}</span>{" "}
-                    <span style={{ fontWeight: 400, opacity: 0.9, color: `color-mix(in srgb, ${userRankInfo.color} 52%, white)` }}>Points</span>
+                    <span style={{ fontWeight: 400, opacity: 0.9, color: `color-mix(in srgb, ${userRankInfo.color} 52%, var(--text))` }}>Points</span>
                   </span>
 
                   <span
@@ -393,7 +393,7 @@ export function OverviewDashboard({
                     style={{
                       fontSize: "var(--type-caption)",
                       fontWeight: 800,
-                      color: "#ffffff",
+                      color: "var(--text)",
                       backgroundColor: `color-mix(in srgb, ${userRankInfo.color} 40%, var(--bg))`,
                       borderColor: userRankInfo.color,
                       padding: "2px 7px",
@@ -413,9 +413,9 @@ export function OverviewDashboard({
                         color: "var(--text-subtle)",
                       }}
                     >
-                      <span style={{ color: "rgba(255, 255, 255, 0.2)" }}>•</span>
+                      <span style={{ color: "rgba(var(--ink-rgb), 0.2)" }}>•</span>
                       <span>
-                        <strong style={{ color: "#ffffff", fontWeight: 700 }}>
+                        <strong style={{ color: "var(--text)", fontWeight: 700 }}>
                           {nextRankGoal.pointsNeeded.toLocaleString("en-US")}
                         </strong>{" "}
                         pts til
@@ -425,7 +425,7 @@ export function OverviewDashboard({
                         style={{
                           fontSize: "var(--type-caption)",
                           fontWeight: 800,
-                          color: "#ffffff",
+                          color: "var(--text)",
                           backgroundColor: `color-mix(in srgb, ${nextRankGoal.nextRank.color} 40%, var(--bg))`,
                           borderColor: nextRankGoal.nextRank.color,
                           padding: "1px 6px",
@@ -442,7 +442,7 @@ export function OverviewDashboard({
           </div>
         ) : (
           <div>
-            <h1 style={{ fontSize: "32px", fontWeight: 400, margin: "0 0 6px 0", color: "#ffffff", letterSpacing: "-0.015em" }}>
+            <h1 style={{ fontSize: "32px", fontWeight: 400, margin: "0 0 6px 0", color: "var(--text)", letterSpacing: "-0.015em" }}>
               <span style={{ fontWeight: 650 }}>Overview</span>
             </h1>
             <p style={{ margin: 0, fontSize: "var(--type-control)", color: "var(--text-muted)" }}>
@@ -480,7 +480,7 @@ export function OverviewDashboard({
               className="btn-minimal"
               style={{
                 background: "var(--user-blue)",
-                color: "#0b1828",
+                color: "var(--on-accent)",
                 borderColor: "var(--user-blue)",
                 fontWeight: 700,
                 padding: "7px 16px",
@@ -558,9 +558,9 @@ export function OverviewDashboard({
                 width: "22px",
                 height: "22px",
                 borderRadius: "5px",
-                background: isIncompleteOpen ? "rgba(95, 153, 217, 0.2)" : "rgba(255, 255, 255, 0.06)",
+                background: isIncompleteOpen ? "rgba(95, 153, 217, 0.2)" : "rgba(var(--ink-rgb), 0.06)",
                 border: `1px solid ${isIncompleteOpen ? "var(--user-blue)" : "var(--border)"}`,
-                color: isIncompleteOpen ? "#ffffff" : "var(--user-blue)",
+                color: isIncompleteOpen ? "var(--text)" : "var(--user-blue)",
                 fontSize: "var(--type-caption)",
                 transition: "transform 0.2s ease, background 0.2s ease",
                 transform: isIncompleteOpen ? "rotate(180deg)" : "rotate(0deg)",
@@ -575,7 +575,7 @@ export function OverviewDashboard({
             {hydratedSteamId && (
               <>
                 <span style={{ fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>•</span>
-                <span style={{ fontSize: "var(--type-body)", color: "#ffffff", fontWeight: 600 }}>
+                <span style={{ fontSize: "var(--type-body)", color: "var(--text)", fontWeight: 600 }}>
                   {incompleteRankedCourses.items.length} remaining
                 </span>
               </>
@@ -611,8 +611,8 @@ export function OverviewDashboard({
                 fontSize: "var(--type-small)",
                 padding: "3px 10px",
                 fontWeight: 700,
-                color: isIncompleteOpen ? "#ffffff" : "var(--text)",
-                background: isIncompleteOpen ? "rgba(95, 153, 217, 0.2)" : "rgba(255, 255, 255, 0.06)",
+                color: "var(--text)",
+                background: isIncompleteOpen ? "rgba(95, 153, 217, 0.2)" : "rgba(var(--ink-rgb), 0.06)",
                 borderColor: isIncompleteOpen ? "var(--user-blue)" : "var(--border)",
                 borderRadius: "5px",
                 display: "flex",
@@ -638,7 +638,7 @@ export function OverviewDashboard({
                 style={{
                   width: "100%",
                   height: "4px",
-                  background: "rgba(255, 255, 255, 0.06)",
+                  background: "rgba(var(--ink-rgb), 0.06)",
                   borderRadius: "2px",
                   overflow: "hidden",
                 }}
@@ -648,7 +648,6 @@ export function OverviewDashboard({
                     width: `${incompleteRankedCourses.percent}%`,
                     height: "100%",
                     background: "var(--user-blue)",
-                    boxShadow: "0 0 8px rgba(95, 153, 217, 0.4)",
                     transition: "width 0.3s ease",
                   }}
                 />
@@ -728,7 +727,7 @@ export function OverviewDashboard({
                           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
                             <span
                               style={{
-                                color: "#ffffff",
+                                color: "var(--text)",
                                 fontWeight: 700,
                                 fontSize: "var(--type-body)",
                                 whiteSpace: "nowrap",
@@ -744,7 +743,7 @@ export function OverviewDashboard({
                                 padding: "1px 4px",
                                 fontSize: "var(--type-caption)",
                                 fontWeight: 800,
-                                color: "#ffffff",
+                                color: "var(--text)",
                                 backgroundColor: `color-mix(in srgb, ${tierInfo.color} 40%, var(--bg))`,
                                 borderColor: tierInfo.color,
                                 flexShrink: 0,
@@ -762,7 +761,7 @@ export function OverviewDashboard({
                   })}
                 </div>
               ) : (
-                <div style={{ padding: "20px 0", textAlign: "center", color: "rgb(74, 222, 128)", fontSize: "var(--type-control)", fontWeight: 600 }}>
+                <div style={{ padding: "20px 0", textAlign: "center", color: "var(--success)", fontSize: "var(--type-control)", fontWeight: 600 }}>
                   🏆 All ranked courses completed for this mode!
                 </div>
               )
@@ -810,9 +809,9 @@ export function OverviewDashboard({
                 width: "22px",
                 height: "22px",
                 borderRadius: "5px",
-                background: isFavoritesOpen ? "rgba(251, 191, 36, 0.2)" : "rgba(255, 255, 255, 0.06)",
+                background: isFavoritesOpen ? "rgba(251, 191, 36, 0.2)" : "rgba(var(--ink-rgb), 0.06)",
                 border: `1px solid ${isFavoritesOpen ? "rgb(251, 191, 36)" : "var(--border)"}`,
-                color: isFavoritesOpen ? "rgb(251, 191, 36)" : "var(--text-subtle)",
+                color: isFavoritesOpen ? "var(--gold)" : "var(--text-subtle)",
                 fontSize: "var(--type-caption)",
                 transition: "transform 0.2s ease, background 0.2s ease",
                 transform: isFavoritesOpen ? "rotate(180deg)" : "rotate(0deg)",
@@ -821,14 +820,14 @@ export function OverviewDashboard({
               ▼
             </span>
 
-            <span style={{ fontSize: "15px", color: "rgb(251, 191, 36)" }}>★</span>
+            <span style={{ fontSize: "15px", color: "var(--gold)" }}>★</span>
 
             <h2 className="module-title">
               Favorite servers
             </h2>
 
             <span style={{ fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>•</span>
-            <span style={{ fontSize: "var(--type-body)", color: "#ffffff", fontWeight: 600 }}>
+            <span style={{ fontSize: "var(--type-body)", color: "var(--text)", fontWeight: 600 }}>
               {favoriteServersList.length} {favoriteServersList.length === 1 ? "Server" : "Servers"}
             </span>
           </div>
@@ -850,8 +849,8 @@ export function OverviewDashboard({
                 fontSize: "var(--type-small)",
                 padding: "3px 10px",
                 fontWeight: 700,
-                color: isFavoritesOpen ? "#ffffff" : "var(--text)",
-                background: isFavoritesOpen ? "rgba(95, 153, 217, 0.2)" : "rgba(255, 255, 255, 0.06)",
+                color: "var(--text)",
+                background: isFavoritesOpen ? "rgba(95, 153, 217, 0.2)" : "rgba(var(--ink-rgb), 0.06)",
                 borderColor: isFavoritesOpen ? "var(--user-blue)" : "var(--border)",
                 borderRadius: "5px",
                 display: "flex",
@@ -916,7 +915,7 @@ export function OverviewDashboard({
                               style={{
                                 fontSize: "var(--type-control)",
                                 fontWeight: 700,
-                                color: "#ffffff",
+                                color: "var(--text)",
                                 overflow: "hidden",
                                 textOverflow: "ellipsis",
                                 whiteSpace: "nowrap",
@@ -935,7 +934,7 @@ export function OverviewDashboard({
                                 border: "none",
                                 cursor: "pointer",
                                 fontSize: "14px",
-                                color: "rgb(251, 191, 36)",
+                                color: "var(--gold)",
                                 padding: 0,
                               }}
                               title="Remove from favorites"
@@ -958,12 +957,12 @@ export function OverviewDashboard({
                       {/* Player Progress Bar */}
                       <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
                         <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--type-caption)" }}>
-                          <span style={{ color: numPlayers > 0 ? "rgb(74, 222, 128)" : "var(--text-subtle)", fontWeight: 600 }}>
+                          <span style={{ color: numPlayers > 0 ? "var(--success)" : "var(--text-subtle)", fontWeight: 600 }}>
                             {numPlayers} / {maxPlayers} Players
                           </span>
                           <span style={{ color: "var(--text-subtle)" }}>{percent}%</span>
                         </div>
-                        <div style={{ height: "3px", width: "100%", borderRadius: "1.5px", background: "rgba(255, 255, 255, 0.06)", overflow: "hidden" }}>
+                        <div style={{ height: "3px", width: "100%", borderRadius: "1.5px", background: "rgba(var(--ink-rgb), 0.06)", overflow: "hidden" }}>
                           <div style={{ height: "100%", width: `${percent}%`, background: numPlayers > 0 ? "rgb(74, 222, 128)" : "transparent" }} />
                         </div>
                       </div>
@@ -982,9 +981,9 @@ export function OverviewDashboard({
                             borderRadius: "3px",
                             fontSize: "var(--type-caption)",
                             fontWeight: 700,
-                            background: isCopied ? "rgba(74, 222, 128, 0.2)" : "rgba(255, 255, 255, 0.05)",
+                            background: isCopied ? "rgba(74, 222, 128, 0.2)" : "rgba(var(--ink-rgb), 0.05)",
                             border: `1px solid ${isCopied ? "rgb(74, 222, 128)" : "var(--border)"}`,
-                            color: isCopied ? "rgb(74, 222, 128)" : "#ffffff",
+                            color: isCopied ? "var(--success)" : "var(--text)",
                             cursor: "pointer",
                             overflow: "hidden",
                             textOverflow: "ellipsis",
@@ -1005,7 +1004,7 @@ export function OverviewDashboard({
                             fontWeight: 700,
                             background: "var(--user-blue)",
                             borderColor: "var(--user-blue)",
-                            color: "#0b1828",
+                            color: "var(--on-accent)",
                             textDecoration: "none",
                           }}
                         >
@@ -1028,8 +1027,8 @@ export function OverviewDashboard({
                   color: "var(--text-subtle)",
                 }}
               >
-                <div style={{ fontSize: "20px", color: "rgb(251, 191, 36)" }}>☆</div>
-                <div style={{ fontSize: "var(--type-control)", color: "#ffffff", fontWeight: 600 }}>No favorite servers added yet</div>
+                <div style={{ fontSize: "20px", color: "var(--gold)" }}>☆</div>
+                <div style={{ fontSize: "var(--type-control)", color: "var(--text)", fontWeight: 600 }}>No favorite servers added yet</div>
                 <p style={{ fontSize: "var(--type-small)", margin: 0, maxWidth: "420px", color: "var(--text-muted)" }}>
                   Star servers on the <Link href="/servers" style={{ color: "var(--user-blue)", textDecoration: "none", fontWeight: 600 }}>Servers page</Link> to monitor them directly from your dashboard.
                 </p>
@@ -1148,7 +1147,7 @@ export function OverviewDashboard({
                           href={`/maps/${encodeURIComponent(mapName)}?course=${encodeURIComponent(courseName)}&mode=${mode}`}
                           prefetch={false}
                           style={{
-                            color: "#ffffff",
+                            color: "var(--text)",
                             fontWeight: 700,
                             fontSize: "14px",
                             textDecoration: "none",
@@ -1172,7 +1171,7 @@ export function OverviewDashboard({
                             padding: "2px 7px",
                             fontSize: "var(--type-caption)",
                             fontWeight: 800,
-                            color: "#ffffff",
+                            color: "var(--text)",
                             backgroundColor: `color-mix(in srgb, ${tierInfo.color} 40%, var(--bg))`,
                             borderColor: tierInfo.color,
                           }}
@@ -1180,7 +1179,7 @@ export function OverviewDashboard({
                           {tierInfo.short}
                         </span>
 
-                        <span className="mono" style={{ color: "#ffffff", fontWeight: 700, fontSize: "14px" }}>
+                        <span className="mono" style={{ color: "var(--text)", fontWeight: 700, fontSize: "14px" }}>
                           {formatTime(r.time)}
                         </span>
                       </div>
@@ -1393,7 +1392,7 @@ export function OverviewDashboard({
                           href={`/profile/${cleanPlayerId}?mode=${mode}`}
                           prefetch={false}
                           style={{
-                            color: "#ffffff",
+                            color: "var(--text)",
                             fontWeight: 700,
                             fontSize: "14px",
                             textDecoration: "none",
@@ -1413,7 +1412,7 @@ export function OverviewDashboard({
                           padding: "2px 7px",
                           fontSize: "var(--type-caption)",
                           fontWeight: 800,
-                          color: "#ffffff",
+                          color: "var(--text)",
                           backgroundColor: `color-mix(in srgb, ${rankInfo.color} 40%, var(--bg))`,
                           borderColor: rankInfo.color,
                           flexShrink: 0,
@@ -1430,11 +1429,11 @@ export function OverviewDashboard({
                           className="mono"
                           style={{
                             fontSize: "var(--type-control)",
-                            color: `color-mix(in srgb, ${rankInfo.color} 52%, white)`,
+                            color: `color-mix(in srgb, ${rankInfo.color} 52%, var(--text))`,
                           }}
                         >
                           <span style={{ fontWeight: 700 }}>{formattedPlayerPoints}</span>{" "}
-                          <span style={{ fontWeight: 400, opacity: 0.9, color: `color-mix(in srgb, ${rankInfo.color} 52%, white)` }}>Points</span>
+                          <span style={{ fontWeight: 400, opacity: 0.9, color: `color-mix(in srgb, ${rankInfo.color} 52%, var(--text))` }}>Points</span>
                         </span>
                       </div>
 

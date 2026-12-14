@@ -158,7 +158,7 @@ export function ServerDetailsClient({
               width: "42px",
               height: "42px",
               borderRadius: "var(--radius-sm)",
-              background: "rgba(255, 255, 255, 0.05)",
+              background: "rgba(var(--ink-rgb), 0.05)",
               border: "1px solid var(--border)",
               display: "flex",
               alignItems: "center",
@@ -176,7 +176,7 @@ export function ServerDetailsClient({
                 style={{
                   fontSize: "20px",
                   fontWeight: 700,
-                  color: "#ffffff",
+                  color: "var(--text)",
                   letterSpacing: "-0.01em",
                   margin: 0,
                 }}
@@ -194,7 +194,7 @@ export function ServerDetailsClient({
                   padding: "2px 8px",
                   borderRadius: "999px",
                   background: isOnline ? "rgba(34, 197, 94, 0.12)" : "rgba(239, 68, 68, 0.12)",
-                  color: isOnline ? "rgb(34, 197, 94)" : "rgb(239, 68, 68)",
+                  color: isOnline ? "var(--success)" : "var(--danger)",
                   border: `1px solid ${isOnline ? "rgba(34, 197, 94, 0.3)" : "rgba(239, 68, 68, 0.3)"}`,
                 }}
               >
@@ -204,7 +204,6 @@ export function ServerDetailsClient({
                     height: "6px",
                     borderRadius: "50%",
                     backgroundColor: isOnline ? "rgb(34, 197, 94)" : "rgb(239, 68, 68)",
-                    boxShadow: isOnline ? "0 0 6px rgba(34, 197, 94, 0.6)" : "none",
                   }}
                 />
                 {isOnline ? "ONLINE" : "OFFLINE"}
@@ -241,7 +240,7 @@ export function ServerDetailsClient({
               background: isFav ? "rgba(234, 179, 8, 0.15)" : "var(--panel)",
               border: `1px solid ${isFav ? "rgba(234, 179, 8, 0.4)" : "var(--border)"}`,
               borderRadius: "var(--radius-sm)",
-              color: isFav ? "rgb(250, 204, 21)" : "var(--text-muted)",
+              color: isFav ? "var(--gold)" : "var(--text-muted)",
               fontSize: "var(--type-body)",
               fontWeight: 700,
               cursor: "pointer",
@@ -263,7 +262,7 @@ export function ServerDetailsClient({
               background: isCopied ? "rgba(34, 197, 94, 0.2)" : "var(--panel)",
               border: `1px solid ${isCopied ? "rgba(34, 197, 94, 0.5)" : "var(--border)"}`,
               borderRadius: "var(--radius-sm)",
-              color: isCopied ? "rgb(34, 197, 94)" : "var(--text)",
+              color: isCopied ? "var(--success)" : "var(--text)",
               fontSize: "var(--type-body)",
               fontWeight: 700,
               cursor: "pointer",
@@ -283,14 +282,13 @@ export function ServerDetailsClient({
               gap: "6px",
               padding: "9px 16px",
               background: "var(--user-blue)",
-              border: "1px solid rgba(255, 255, 255, 0.15)",
+              border: "1px solid rgba(var(--ink-rgb), 0.15)",
               borderRadius: "var(--radius-sm)",
-              color: "#0b1828",
+              color: "var(--on-accent)",
               fontSize: "var(--type-control)",
               fontWeight: 700,
               textDecoration: "none",
               cursor: "pointer",
-              boxShadow: "0 2px 8px rgba(95, 153, 217, 0.25)",
               transition: "all 0.15s ease",
             }}
           >
@@ -338,7 +336,7 @@ export function ServerDetailsClient({
                 style={{
                   fontSize: "var(--type-small)",
                   fontWeight: 800,
-                  color: "#ffffff",
+                  color: "var(--text)",
                   backgroundColor: `color-mix(in srgb, ${tierInfo.color} 40%, var(--bg))`,
                   padding: "2px 8px",
                   borderRadius: "3px",
@@ -385,11 +383,11 @@ export function ServerDetailsClient({
                 gap: "2px",
               }}
             >
-              <span style={{ fontSize: "18px", fontWeight: 800, color: "#ffffff", letterSpacing: "-0.01em" }}>
+              <span style={{ fontSize: "18px", fontWeight: 800, color: "var(--text)", letterSpacing: "-0.01em" }}>
                 {currentMap}
               </span>
               {mapData?.mappers && mapData.mappers.length > 0 && (
-                <span style={{ fontSize: "var(--type-body)", color: "rgba(255, 255, 255, 0.7)" }}>
+                <span style={{ fontSize: "var(--type-body)", color: "rgba(var(--ink-rgb), 0.7)" }}>
                   by {mapData.mappers.map((a: { name: string }) => a.name).join(", ")}
                 </span>
               )}
@@ -409,7 +407,7 @@ export function ServerDetailsClient({
           >
             <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
               <span style={{ fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>Map Status:</span>
-              <span style={{ fontSize: "var(--type-control)", fontWeight: 600, color: "#ffffff" }}>
+              <span style={{ fontSize: "var(--type-control)", fontWeight: 600, color: "var(--text)" }}>
                 {mapData ? "Official Global Map" : (server.a2s_info?.current_map_info?.global_state || "Workshop Map")}
               </span>
             </div>
@@ -423,10 +421,10 @@ export function ServerDetailsClient({
                   alignItems: "center",
                   gap: "6px",
                   padding: "8px 14px",
-                  background: "rgba(255, 255, 255, 0.06)",
+                  background: "rgba(var(--ink-rgb), 0.06)",
                   border: "1px solid var(--border)",
                   borderRadius: "var(--radius-sm)",
-                  color: "#ffffff",
+                  color: "var(--text)",
                   fontSize: "var(--type-body)",
                   fontWeight: 600,
                   textDecoration: "none",
@@ -469,7 +467,7 @@ export function ServerDetailsClient({
                 style={{
                   fontSize: "var(--type-body)",
                   fontWeight: 700,
-                  color: numPlayers > 0 ? "rgb(34, 197, 94)" : "var(--text-subtle)",
+                  color: numPlayers > 0 ? "var(--success)" : "var(--text-subtle)",
                 }}
               >
                 ({numPlayers} / {maxPlayers || "—"})
@@ -548,7 +546,7 @@ export function ServerDetailsClient({
                         <td className="mono" style={{ textAlign: "center", color: "var(--text-subtle)", fontSize: "var(--type-body)" }}>
                           {idx + 1}
                         </td>
-                        <td style={{ fontWeight: 600, color: "#ffffff" }}>
+                        <td style={{ fontWeight: 600, color: "var(--text)" }}>
                           <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
                             <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "rgb(34, 197, 94)" }} />
                             <span>{p.name}</span>
@@ -581,7 +579,7 @@ export function ServerDetailsClient({
                 }}
               >
                 <div style={{ fontSize: "28px" }}>🔒</div>
-                <div style={{ fontSize: "16px", fontWeight: 700, color: "#ffffff" }}>
+                <div style={{ fontSize: "16px", fontWeight: 700, color: "var(--text)" }}>
                   {numPlayers} {numPlayers === 1 ? "Player" : "Players"} Active
                 </div>
                 <div style={{ fontSize: "var(--type-body)", maxWidth: "340px", color: "var(--text-muted)", lineHeight: 1.5 }}>
@@ -624,7 +622,7 @@ export function ServerDetailsClient({
                 }}
               >
                 <div style={{ fontSize: "28px" }}>📡</div>
-                <div style={{ fontSize: "16px", fontWeight: 700, color: "#ffffff" }}>
+                <div style={{ fontSize: "16px", fontWeight: 700, color: "var(--text)" }}>
                   {numPlayers} {numPlayers === 1 ? "Player" : "Players"} Connected
                 </div>
                 <div style={{ fontSize: "var(--type-body)", maxWidth: "340px", color: "var(--text-muted)", lineHeight: 1.5 }}>

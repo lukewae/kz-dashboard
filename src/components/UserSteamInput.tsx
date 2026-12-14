@@ -130,7 +130,7 @@ export function UserSteamInput() {
             alignItems: "center",
             gap: "10px",
             padding: "8px 10px",
-            background: "rgba(255, 255, 255, 0.04)",
+            background: "rgba(var(--ink-rgb), 0.04)",
             border: "1px solid var(--border)",
             borderRadius: "var(--radius-sm)",
             textDecoration: "none",
@@ -139,11 +139,11 @@ export function UserSteamInput() {
             cursor: "pointer",
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.background = "rgba(255, 255, 255, 0.08)";
+            e.currentTarget.style.background = "rgba(var(--ink-rgb), 0.08)";
             e.currentTarget.style.borderColor = "var(--border-hover)";
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.background = "rgba(255, 255, 255, 0.04)";
+            e.currentTarget.style.background = "rgba(var(--ink-rgb), 0.04)";
             e.currentTarget.style.borderColor = "var(--border)";
           }}
           title="Click to view your profile"
@@ -155,7 +155,7 @@ export function UserSteamInput() {
               height: "36px",
               borderRadius: "6px",
               overflow: "hidden",
-              background: "#18181c",
+              background: "var(--panel-elevated)",
               border: "1px solid var(--border)",
               flexShrink: 0,
               display: "flex",
@@ -182,7 +182,7 @@ export function UserSteamInput() {
               style={{
                 fontSize: "var(--type-control)",
                 fontWeight: 700,
-                color: "#ffffff",
+                color: "var(--text)",
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
@@ -244,7 +244,7 @@ export function UserSteamInput() {
               justifyContent: "center",
               gap: "8px",
               background: "#171a21",
-              border: "1px solid rgba(255, 255, 255, 0.15)",
+              border: "1px solid rgba(var(--ink-rgb), 0.15)",
               color: "#ffffff",
               borderRadius: "var(--radius-sm)",
               padding: "8px 12px",
@@ -260,7 +260,7 @@ export function UserSteamInput() {
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = "#171a21";
-              e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.15)";
+              e.currentTarget.style.borderColor = "rgba(var(--ink-rgb), 0.15)";
             }}
           >
             <svg

@@ -8,11 +8,11 @@ import { getPlayerRecordsDirect, getProfileRanksDirect } from "@/lib/clientCs2kz
 
 const TIERS_LIST: { level: number; key: Tier; short: string; label: string; color: string; rgb: string }[] = [
   { level: 1, key: "very-easy", short: "T1", label: "Very Easy", color: "rgb(134, 239, 172)", rgb: "134, 239, 172" },
-  { level: 2, key: "easy", short: "T2", label: "Easy", color: "rgb(74, 222, 128)", rgb: "74, 222, 128" },
+  { level: 2, key: "easy", short: "T2", label: "Easy", color: "var(--success)", rgb: "74, 222, 128" },
   { level: 3, key: "medium", short: "T3", label: "Medium", color: "rgb(234, 179, 8)", rgb: "234, 179, 8" },
   { level: 4, key: "advanced", short: "T4", label: "Advanced", color: "rgb(245, 158, 11)", rgb: "245, 158, 11" },
   { level: 5, key: "hard", short: "T5", label: "Hard", color: "rgb(234, 88, 12)", rgb: "234, 88, 12" },
-  { level: 6, key: "very-hard", short: "T6", label: "Very Hard", color: "rgb(239, 68, 68)", rgb: "239, 68, 68" },
+  { level: 6, key: "very-hard", short: "T6", label: "Very Hard", color: "var(--danger)", rgb: "239, 68, 68" },
   { level: 7, key: "extreme", short: "T7", label: "Extreme", color: "rgb(220, 38, 38)", rgb: "220, 38, 38" },
   { level: 8, key: "death", short: "T8", label: "Death", color: "rgb(147, 51, 234)", rgb: "147, 51, 234" },
 ];
@@ -488,7 +488,7 @@ export function ProfileBrowser({
                   padding: "4px 10px",
                   fontSize: "var(--type-small)",
                   fontWeight: 600,
-                  color: "#ffffff",
+                  color: "var(--text)",
                 }}
               >
                 <span style={{ color: "var(--text-subtle)" }}>Completed:</span>
@@ -532,7 +532,7 @@ export function ProfileBrowser({
                       title={`Filter by ${t.label} (Level ${t.level})`}
                     >
                       {/* Left Label */}
-                      <span className="tier-bar-label" style={{ color: t.color }}>
+                      <span className="tier-bar-label" style={{ color: `color-mix(in srgb, ${t.color} 45%, var(--text))` }}>
                         {t.label}
                       </span>
 
@@ -589,7 +589,7 @@ export function ProfileBrowser({
               style={{
                 fontSize: "var(--type-caption)",
                 fontWeight: 800,
-                color: "#ffffff",
+                color: "var(--text)",
                 backgroundColor: `color-mix(in srgb, ${rankInfo.color} 40%, var(--bg))`,
                 borderColor: rankInfo.color,
                 padding: "2px 7px",
@@ -612,7 +612,7 @@ export function ProfileBrowser({
           {/* Card 3: Overall Rating Rank */}
           <div className="stat-card">
             <span className="stat-label">Overall Rating Rank</span>
-            <span className="stat-value" style={{ color: rankStats.overallRank ? rankInfo.color : "var(--text-subtle)" }}>
+            <span className="stat-value" style={{ color: rankStats.overallRank ? `color-mix(in srgb, ${rankInfo.color} 50%, var(--text))` : "var(--text-subtle)" }}>
               {ranksLoading ? "…" : rankStats.overallRank ? `#${rankStats.overallRank}` : "—"}
             </span>
             <span style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)" }}>
@@ -623,7 +623,7 @@ export function ProfileBrowser({
           {/* Card 4: WR Leaderboard Rank */}
           <div className="stat-card">
             <span className="stat-label">WR Leaderboard Rank</span>
-            <span className="stat-value" style={{ color: rankStats.wrLeaderboardRank ? "rgb(250, 204, 21)" : "var(--text-subtle)" }}>
+            <span className="stat-value" style={{ color: rankStats.wrLeaderboardRank ? "var(--gold)" : "var(--text-subtle)" }}>
               {ranksLoading ? "…" : rankStats.wrLeaderboardRank ? `#${rankStats.wrLeaderboardRank}` : "—"}
             </span>
             <span style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)" }}>
@@ -666,7 +666,7 @@ export function ProfileBrowser({
                 style={{
                   fontSize: "var(--type-small)",
                   padding: "4px 10px",
-                  color: viewMode === "incomplete" ? "#ffffff" : "rgb(251, 146, 60)",
+                  color: viewMode === "incomplete" ? "var(--text)" : "var(--gold)",
                   background: viewMode === "incomplete" ? "rgb(251, 146, 60)" : undefined,
                   borderColor: viewMode === "incomplete" ? "rgb(251, 146, 60)" : undefined,
                 }}
@@ -680,9 +680,9 @@ export function ProfileBrowser({
                 <span
                   className="tag-badge"
                   style={{
-                    backgroundColor: TIERS_LIST[selectedTier - 1]?.color,
+                    backgroundColor: `color-mix(in srgb, ${TIERS_LIST[selectedTier - 1]?.color} 40%, var(--bg))`,
                     borderColor: TIERS_LIST[selectedTier - 1]?.color,
-                    color: "#ffffff",
+                    color: "var(--text)",
                     padding: "2px 7px",
                     fontSize: "var(--type-caption)",
                     fontWeight: 800,
@@ -728,7 +728,7 @@ export function ProfileBrowser({
                   fontSize: "var(--type-body)",
                   width: "100%",
                   borderRadius: "var(--radius-sm)",
-                  background: "rgba(255, 255, 255, 0.04)",
+                  background: "rgba(var(--ink-rgb), 0.04)",
                 }}
               />
               {searchQuery && (
@@ -861,7 +861,7 @@ export function ProfileBrowser({
                       <Link
                         href={`/maps/${encodeURIComponent(mapName)}?course=${encodeURIComponent(courseName)}&mode=${mode}&leaderboard=${leaderboard}`}
                         prefetch={false}
-                        style={{ color: "#ffffff", fontWeight: 600, textDecoration: "underline" }}
+                        style={{ color: "var(--text)", fontWeight: 600, textDecoration: "underline" }}
                       >
                         {mapName}
                       </Link>
@@ -874,7 +874,7 @@ export function ProfileBrowser({
                           padding: "2px 7px",
                           fontSize: "var(--type-caption)",
                           fontWeight: 800,
-                          color: "#ffffff",
+                          color: "var(--text)",
                           backgroundColor: `color-mix(in srgb, ${tierInfo.color} 40%, var(--bg))`,
                           borderColor: tierInfo.color,
                         }}
@@ -882,7 +882,7 @@ export function ProfileBrowser({
                         {tierInfo.short !== "—" ? `${tierInfo.short} · ${tierInfo.label}` : "—"}
                       </span>
                     </td>
-                    <td className="mono" style={{ color: "#ffffff", fontWeight: 600 }}>
+                    <td className="mono" style={{ color: "var(--text)", fontWeight: 600 }}>
                       {formatTime(r.time)}
                     </td>
                     <td className="mono">
@@ -960,9 +960,9 @@ export function ProfileBrowser({
                       <span
                         className="tag-badge"
                         style={{
-                          color: "#ffffff",
+                          color: "var(--text)",
                           borderColor: "rgb(205, 45, 45)",
-                          backgroundColor: "rgb(205, 45, 45)",
+                          backgroundColor: "rgba(205, 45, 45, 0.18)",
                           fontWeight: 800,
                           fontSize: "var(--type-caption)",
                           padding: "2px 7px",
@@ -975,7 +975,7 @@ export function ProfileBrowser({
                       <Link
                         href={`/maps/${encodeURIComponent(item.mapName)}?course=${encodeURIComponent(item.courseName)}&mode=${mode}&leaderboard=${leaderboard}`}
                         prefetch={false}
-                        style={{ color: "#ffffff", fontWeight: 600, textDecoration: "underline" }}
+                        style={{ color: "var(--text)", fontWeight: 600, textDecoration: "underline" }}
                       >
                         {item.mapName}
                       </Link>
@@ -988,7 +988,7 @@ export function ProfileBrowser({
                           padding: "2px 7px",
                           fontSize: "var(--type-caption)",
                           fontWeight: 800,
-                          color: "#ffffff",
+                          color: "var(--text)",
                           backgroundColor: `color-mix(in srgb, ${tierInfo.color} 40%, var(--bg))`,
                           borderColor: tierInfo.color,
                         }}

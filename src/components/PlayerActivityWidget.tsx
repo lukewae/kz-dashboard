@@ -166,7 +166,7 @@ export function PlayerActivityWidget({
       case 4:
         return "var(--user-blue)";
       default:
-        return "rgba(255, 255, 255, 0.04)";
+        return "rgba(var(--ink-rgb), 0.04)";
     }
   };
 
@@ -206,7 +206,7 @@ export function PlayerActivityWidget({
                 style={{
                   fontSize: "var(--type-caption)",
                   fontWeight: 800,
-                  color: "rgb(251, 146, 60)",
+                  color: "var(--gold)",
                   borderColor: "rgba(251, 146, 60, 0.4)",
                   background: "rgba(251, 146, 60, 0.08)",
                   padding: "1px 5px",
@@ -223,7 +223,7 @@ export function PlayerActivityWidget({
               display: "flex",
               alignItems: "center",
               gap: "2px",
-              background: "rgba(255, 255, 255, 0.04)",
+              background: "rgba(var(--ink-rgb), 0.04)",
               border: "1px solid var(--border)",
               borderRadius: "4px",
               padding: "1px 4px",
@@ -238,7 +238,7 @@ export function PlayerActivityWidget({
             >
               ‹
             </button>
-            <span style={{ fontSize: "var(--type-caption)", fontWeight: 700, color: "#ffffff", padding: "0 2px" }}>
+            <span style={{ fontSize: "var(--type-caption)", fontWeight: 700, color: "var(--text)", padding: "0 2px" }}>
               {monthLabel}
             </span>
             <button
@@ -303,7 +303,7 @@ export function PlayerActivityWidget({
                 style={{
                   borderRadius: "3.5px",
                   background: getIntensityBg(cell.intensity),
-                  border: cell.isToday ? "1.5px solid #ffffff" : "1px solid rgba(255, 255, 255, 0.04)",
+                  border: cell.isToday ? "1.5px solid var(--text)" : "1px solid rgba(var(--ink-rgb), 0.04)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -312,7 +312,6 @@ export function PlayerActivityWidget({
                   color: hasRuns ? "#ffffff" : "var(--text-subtle)",
                   cursor: "pointer",
                   transition: "transform 0.1s ease, border-color 0.1s ease",
-                  boxShadow: cell.intensity > 2 ? "0 0 8px rgba(95, 153, 217, 0.4)" : "none",
                   minHeight: "0px",
                 }}
               >
@@ -326,12 +325,12 @@ export function PlayerActivityWidget({
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "var(--type-caption)", color: "var(--text-subtle)", minHeight: "16px" }}>
           <span>
             {hoveredDay ? (
-              <strong style={{ color: "#ffffff" }}>
+              <strong style={{ color: "var(--text)" }}>
                 {hoveredDay.label}: {hoveredDay.count} run{hoveredDay.count === 1 ? "" : "s"}
               </strong>
             ) : (
               <>
-                <strong style={{ color: "#ffffff" }}>{monthTotalRuns}</strong> runs this month
+                <strong style={{ color: "var(--text)" }}>{monthTotalRuns}</strong> runs this month
               </>
             )}
           </span>
@@ -449,7 +448,7 @@ export function PlayerActivityWidget({
                   <div style={{ display: "flex", flexDirection: "column", gap: "1px", minWidth: 0, flex: 1 }}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "4px", minWidth: 0 }}>
-                        <span style={{ color: "#ffffff", fontWeight: 700, fontSize: "var(--type-small)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        <span style={{ color: "var(--text)", fontWeight: 700, fontSize: "var(--type-small)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                           {mapName}
                         </span>
                         <span
@@ -483,7 +482,7 @@ export function PlayerActivityWidget({
                       <span style={{ color: "var(--text-subtle)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                         {courseName} · {formatTime(r.time)}
                       </span>
-                      <span style={{ color: "rgb(251, 191, 36)", fontWeight: 700 }}>
+                      <span style={{ color: "var(--gold)", fontWeight: 700 }}>
                         {points} pts
                       </span>
                     </div>

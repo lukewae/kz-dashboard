@@ -147,7 +147,6 @@ export function CountryFlag({
         borderRadius: "2px",
         display: "inline-block",
         verticalAlign: "middle",
-        boxShadow: "0 1px 2px rgba(0, 0, 0, 0.4)",
         objectFit: "cover",
       }}
       onError={(e) => {
@@ -410,9 +409,9 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                 fontSize: "var(--type-small)",
                 padding: "6px 12px",
                 fontWeight: 600,
-                background: hasPlayersOnly ? "rgba(95, 153, 217, 0.2)" : "rgba(255, 255, 255, 0.04)",
+                background: hasPlayersOnly ? "rgba(95, 153, 217, 0.2)" : "rgba(var(--ink-rgb), 0.04)",
                 borderColor: hasPlayersOnly ? "var(--user-blue)" : "var(--border)",
-                color: hasPlayersOnly ? "#ffffff" : "var(--text-subtle)",
+                color: hasPlayersOnly ? "var(--text)" : "var(--text-subtle)",
                 transition: "all 0.15s ease",
               }}
             >
@@ -422,8 +421,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                   width: "7px",
                   height: "7px",
                   borderRadius: "50%",
-                  backgroundColor: hasPlayersOnly ? "var(--user-blue)" : "rgba(255, 255, 255, 0.2)",
-                  boxShadow: hasPlayersOnly ? "0 0 6px rgba(95, 153, 217, 0.8)" : "none",
+                  backgroundColor: hasPlayersOnly ? "var(--user-blue)" : "rgba(var(--ink-rgb), 0.2)",
                 }}
               />
               <span>Has Players Only</span>
@@ -479,7 +477,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                   padding: "4px 10px",
                   fontSize: "var(--type-small)",
                   fontWeight: isActive ? 700 : 500,
-                  color: isFavTab && !isActive ? "rgb(251, 191, 36)" : undefined,
+                  color: isFavTab && !isActive ? "var(--gold)" : undefined,
                   borderColor: isFavTab && !isActive ? "rgba(251, 191, 36, 0.4)" : undefined,
                 }}
               >
@@ -541,9 +539,9 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
         }}
       >
         <span style={{ fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>
-          Showing <strong style={{ color: "#ffffff" }}>{filteredServers.length}</strong> online servers
+          Showing <strong style={{ color: "var(--text)" }}>{filteredServers.length}</strong> online servers
           {selectedRegion !== "all" && (
-            <span style={{ opacity: 0.75 }}> · {REGION_TABS.find((r) => r.code === selectedRegion)?.label}</span>
+            <span > · {REGION_TABS.find((r) => r.code === selectedRegion)?.label}</span>
           )}
         </span>
       </div>
@@ -581,7 +579,6 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                   gap: "14px",
                   position: "relative",
                   transition: "border-color 0.15s ease",
-                  boxShadow: fav ? "0 0 12px rgba(251, 191, 36, 0.08)" : "none",
                 }}
                 className="hover-card-border"
               >
@@ -602,7 +599,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                         style={{
                           fontSize: "14px",
                           fontWeight: 700,
-                          color: "#ffffff",
+                          color: "var(--text)",
                           letterSpacing: "-0.01em",
                           overflow: "hidden",
                           textOverflow: "ellipsis",
@@ -630,7 +627,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                           cursor: "pointer",
                           padding: "0 2px",
                           fontSize: "16px",
-                          color: fav ? "rgb(251, 191, 36)" : "rgba(255, 255, 255, 0.25)",
+                          color: fav ? "var(--gold)" : "var(--text-subtle)",
                           transition: "color 0.15s ease, transform 0.15s ease",
                           transform: fav ? "scale(1.15)" : "scale(1)",
                         }}
@@ -646,7 +643,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                       <span style={{ color: "var(--text-subtle)", fontWeight: 600 }}>
                         {locationText}
                       </span>
-                      <span style={{ color: "rgba(255, 255, 255, 0.15)" }}>•</span>
+                      <span style={{ color: "rgba(var(--ink-rgb), 0.15)" }}>•</span>
                       <span
                         style={{
                           color: "var(--text-muted)",
@@ -683,11 +680,10 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                           width: "6px",
                           height: "6px",
                           borderRadius: "50%",
-                          backgroundColor: numPlayers > 0 ? "rgb(74, 222, 128)" : "rgba(255, 255, 255, 0.3)",
-                          boxShadow: numPlayers > 0 ? "0 0 6px rgba(74, 222, 128, 0.7)" : "none",
+                          backgroundColor: numPlayers > 0 ? "rgb(74, 222, 128)" : "rgba(var(--ink-rgb), 0.3)",
                         }}
                       />
-                      <span style={{ color: numPlayers > 0 ? "#ffffff" : "var(--text-subtle)", fontWeight: numPlayers > 0 ? 700 : 500 }}>
+                      <span style={{ color: numPlayers > 0 ? "var(--text)" : "var(--text-subtle)", fontWeight: numPlayers > 0 ? 700 : 500 }}>
                         {numPlayers} / {maxPlayers} Players
                       </span>
                     </div>
@@ -702,7 +698,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                       height: "4px",
                       width: "100%",
                       borderRadius: "2px",
-                      background: "rgba(255, 255, 255, 0.06)",
+                      background: "rgba(var(--ink-rgb), 0.06)",
                       overflow: "hidden",
                     }}
                   >
@@ -732,7 +728,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                     alignItems: "center",
                     marginTop: "auto",
                     paddingTop: "8px",
-                    borderTop: "1px solid rgba(255, 255, 255, 0.05)",
+                    borderTop: "1px solid rgba(var(--ink-rgb), 0.05)",
                   }}
                 >
                   <button
@@ -747,9 +743,9 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                       borderRadius: "4px",
                       fontSize: "var(--type-small)",
                       fontWeight: 700,
-                      background: isCopied ? "rgba(74, 222, 128, 0.2)" : "rgba(255, 255, 255, 0.05)",
+                      background: isCopied ? "rgba(74, 222, 128, 0.2)" : "rgba(var(--ink-rgb), 0.05)",
                       border: `1px solid ${isCopied ? "rgb(74, 222, 128)" : "var(--border)"}`,
-                      color: isCopied ? "rgb(74, 222, 128)" : "#ffffff",
+                      color: isCopied ? "var(--success)" : "var(--text)",
                       cursor: "pointer",
                       transition: "all 0.15s ease",
                       overflow: "hidden",
@@ -769,7 +765,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                       padding: "6px 10px",
                       fontSize: "var(--type-small)",
                       fontWeight: 600,
-                      background: "rgba(255, 255, 255, 0.06)",
+                      background: "rgba(var(--ink-rgb), 0.06)",
                       border: "1px solid var(--border)",
                       borderRadius: "4px",
                       color: "var(--text-muted)",
@@ -793,7 +789,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                       fontWeight: 700,
                       background: "var(--user-blue)",
                       borderColor: "var(--user-blue)",
-                      color: "#0b1828",
+                      color: "var(--on-accent)",
                       textDecoration: "none",
                       display: "inline-flex",
                       alignItems: "center",
@@ -821,7 +817,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
           }}
         >
           <div style={{ fontSize: "28px", marginBottom: "8px" }}>📡</div>
-          <h4 style={{ fontSize: "15px", color: "#ffffff", margin: "0 0 6px 0" }}>
+          <h4 style={{ fontSize: "15px", color: "var(--text)", margin: "0 0 6px 0" }}>
             {selectedRegion === "favorites" ? "No favorite servers added yet" : "No online servers found"}
           </h4>
           <p style={{ fontSize: "var(--type-body)", margin: 0 }}>

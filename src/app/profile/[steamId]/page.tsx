@@ -73,9 +73,8 @@ export default async function ProfilePage({
             height: "92px",
             borderRadius: "var(--radius-md)",
             overflow: "hidden",
-            background: "#18181c",
+            background: "var(--panel-elevated)",
             border: "1px solid var(--border)",
-            boxShadow: "0 4px 20px rgba(0, 0, 0, 0.4)",
             flexShrink: 0,
           }}
         >
@@ -113,14 +112,13 @@ export default async function ProfilePage({
               style={{
                 backgroundColor: `color-mix(in srgb, ${rankInfo.color} 40%, var(--bg))`,
                 border: `1px solid ${rankInfo.color}`,
-                color: "#ffffff",
+                color: "var(--text)",
                 borderRadius: "var(--radius-sm)",
                 padding: "4px 10px",
                 fontSize: "var(--type-small)",
                 fontWeight: 800,
                 letterSpacing: "0.05em",
                 textTransform: "uppercase",
-                boxShadow: `0 0 12px ${rankInfo.color}33`,
               }}
             >
               {rankInfo.name}

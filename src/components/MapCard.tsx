@@ -123,7 +123,7 @@ export function MapCard({
             href={`/maps/${encodeURIComponent(map.name)}?mode=${mode}&leaderboard=${runType === "pro" ? "pro" : "overall"}`}
             prefetch={false}
             className="map-card-title hover-underline"
-            style={{ textDecoration: "none", color: "#ffffff", display: "block" }}
+            style={{ textDecoration: "none", color: "var(--text)", display: "block" }}
           >
             {map.name}
           </Link>
@@ -141,7 +141,7 @@ export function MapCard({
               gap: "4px",
               marginTop: "2px",
               paddingTop: "6px",
-              borderTop: "1px solid rgba(255, 255, 255, 0.05)",
+              borderTop: "1px solid rgba(var(--ink-rgb), 0.05)",
             }}
           >
             {coursesMeta.map((cm) => {
@@ -157,7 +157,7 @@ export function MapCard({
                     gap: "4px",
                     padding: "2px 6px",
                     borderRadius: "3.5px",
-                    background: isMatch ? "rgba(95, 153, 217, 0.2)" : "rgba(255, 255, 255, 0.04)",
+                    background: isMatch ? "rgba(95, 153, 217, 0.2)" : "rgba(var(--ink-rgb), 0.04)",
                     border: `1px solid ${isMatch ? "var(--user-blue)" : "var(--border)"}`,
                     textDecoration: "none",
                     transition: "all 0.15s ease",
@@ -174,7 +174,6 @@ export function MapCard({
                       height: "6px",
                       borderRadius: "50%",
                       backgroundColor: cm.isRanked ? "rgb(74, 222, 128)" : "rgb(248, 113, 113)",
-                      boxShadow: cm.isRanked ? "0 0 5px rgba(74, 222, 128, 0.6)" : "none",
                       flexShrink: 0,
                     }}
                   />
@@ -185,7 +184,7 @@ export function MapCard({
                       style={{
                         fontSize: "var(--type-caption)",
                         fontWeight: 800,
-                        color: "#ffffff",
+                        color: "var(--text)",
                         backgroundColor: `color-mix(in srgb, ${cm.tierInfo.color} 40%, var(--bg))`,
                         padding: "0 3px",
                         borderRadius: "2px",
@@ -201,7 +200,7 @@ export function MapCard({
                   <span
                     style={{
                       fontSize: "var(--type-caption)",
-                      color: isMatch ? "#ffffff" : "var(--text)",
+                      color: "var(--text)",
                       fontWeight: isMatch ? 700 : 500,
                       overflow: "hidden",
                       textOverflow: "ellipsis",

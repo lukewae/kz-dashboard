@@ -313,7 +313,7 @@ export function LeaderboardsBrowser({
               style={{
                 color: "var(--text-secondary)",
                 borderColor: "var(--border)",
-                background: "rgba(255, 255, 255, 0.04)",
+                background: "rgba(var(--ink-rgb), 0.04)",
                 fontSize: "var(--type-small)",
                 padding: "2px 8px",
               }}
@@ -322,7 +322,7 @@ export function LeaderboardsBrowser({
             </span>
           </div>
 
-          <div className="table-container" tabIndex={0} style={{ border: "none", borderRadius: 0, boxShadow: "none" }}>
+          <div className="table-container" tabIndex={0} style={{ border: "none", borderRadius: 0 }}>
             <table className="records-table">
               <thead>
                 <tr>
@@ -372,7 +372,7 @@ export function LeaderboardsBrowser({
                               height: "28px",
                               borderRadius: "4px",
                               overflow: "hidden",
-                              background: "#18181c",
+                              background: "var(--panel-elevated)",
                               border: "1px solid var(--border)",
                               flexShrink: 0,
                               display: "flex",
@@ -403,7 +403,7 @@ export function LeaderboardsBrowser({
                         style={{
                           textAlign: "right",
                           fontWeight: 700,
-                          color: `color-mix(in srgb, ${rankInfo.color} 52%, white)`,
+                          color: `color-mix(in srgb, ${rankInfo.color} 52%, var(--text))`,
                         }}
                       >
                         {rating != null
@@ -417,7 +417,7 @@ export function LeaderboardsBrowser({
                             padding: "2px 7px",
                             fontSize: "var(--type-caption)",
                             fontWeight: 800,
-                            color: "#ffffff",
+                            color: "var(--text)",
                             backgroundColor: `color-mix(in srgb, ${rankInfo.color} 40%, var(--bg))`,
                             borderColor: rankInfo.color,
                           }}
@@ -477,7 +477,7 @@ export function LeaderboardsBrowser({
             <span
               className="tag-badge"
               style={{
-                color: "rgb(255, 215, 0)",
+                color: "var(--gold)",
                 borderColor: "rgba(255, 215, 0, 0.4)",
                 background: "rgba(255, 215, 0, 0.08)",
                 fontSize: "var(--type-small)",
@@ -488,7 +488,7 @@ export function LeaderboardsBrowser({
             </span>
           </div>
 
-          <div className="table-container" tabIndex={0} style={{ border: "none", borderRadius: 0, boxShadow: "none" }}>
+          <div className="table-container" tabIndex={0} style={{ border: "none", borderRadius: 0 }}>
             <table className="records-table">
               <thead>
                 <tr>
@@ -536,7 +536,7 @@ export function LeaderboardsBrowser({
                               height: "28px",
                               borderRadius: "4px",
                               overflow: "hidden",
-                              background: "#18181c",
+                              background: "var(--panel-elevated)",
                               border: "1px solid var(--border)",
                               flexShrink: 0,
                               display: "flex",
@@ -566,7 +566,7 @@ export function LeaderboardsBrowser({
                         <span
                           className="tag-badge"
                           style={{
-                            color: "rgb(255, 215, 0)",
+                            color: "var(--gold)",
                             borderColor: "rgba(255, 215, 0, 0.5)",
                             background: "rgba(255, 215, 0, 0.12)",
                             fontWeight: 700,

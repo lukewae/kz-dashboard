@@ -103,7 +103,7 @@ export function LeaderboardTable({
                           height: "24px",
                           borderRadius: "4px",
                           overflow: "hidden",
-                          background: "#18181c",
+                          background: "var(--panel-elevated)",
                           border: "1px solid var(--border)",
                           flexShrink: 0,
                           display: "flex",
@@ -142,7 +142,7 @@ export function LeaderboardTable({
                           width: "24px",
                           height: "24px",
                           borderRadius: "4px",
-                          background: "#18181c",
+                          background: "var(--panel-elevated)",
                           border: "1px solid var(--border)",
                           display: "flex",
                           alignItems: "center",
@@ -157,7 +157,7 @@ export function LeaderboardTable({
                     </div>
                   )}
                 </td>
-                <td className="mono" style={{ color: isCurrentUser ? "var(--user-blue)" : "#ffffff", fontWeight: 600 }}>
+                <td className="mono" style={{ color: isCurrentUser ? "var(--user-blue)" : "var(--text)", fontWeight: 600 }}>
                   {formatTime(r.time)}
                 </td>
                 <td className="mono" style={{ color: i === 0 ? "var(--text)" : isCurrentUser ? "var(--user-blue)" : "var(--text-subtle)" }}>

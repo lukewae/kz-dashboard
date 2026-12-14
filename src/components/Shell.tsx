@@ -2,13 +2,37 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from "react";
-import { House, Map, Trophy, Server, UserRound } from "lucide-react";
+import { Moon, Sun, House, Map, Trophy, Server, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { UserSteamInput } from "@/components/UserSteamInput";
 import { useUserSteamId } from "@/lib/useUserSteamId";
 
-export function Shell({ children }: { children: React.ReactNode }) {
+type Theme = "dark" | "white";
+
+export function Shell({ children, initialTheme }: { children: React.ReactNode; initialTheme: Theme }) {
+  const [theme, setTheme] = useState(initialTheme);
+  function toggleTheme() {
+    const value = theme === "white" ? "dark" : "white";
+    setTheme(value);
+    document.documentElement.dataset.theme = value;
+    document.cookie = `cs2kz_theme=${value}; Path=/; Max-Age=31536000; SameSite=Lax`;
+  }
+
+  const themeToggle = (
+    <button
+      type="button"
+      className="theme-toggle"
+      role="switch"
+      aria-label="Light mode"
+      aria-checked={theme === "white"}
+      title={theme === "white" ? "Switch to dark mode" : "Switch to light mode"}
+      onClick={toggleTheme}
+    >
+      {theme === "white" ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
+    </button>
+  );
+
   const pathname = usePathname();
   const menuTrigger = useRef<HTMLButtonElement>(null);
   const { userSteamId } = useUserSteamId();
@@ -61,7 +85,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
               flexShrink: 0,
             }}
           />
-          <span style={{ fontWeight: 800, fontSize: "16px", letterSpacing: "0.02em", color: "#ffffff" }}>
+          <span style={{ fontWeight: 800, fontSize: "16px", letterSpacing: "0.02em", color: "var(--text)" }}>
             CS2KZ <span style={{ fontWeight: 500, color: "var(--text-subtle)" }}>Viewer</span>
           </span>
         </Link>
@@ -74,11 +98,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
           aria-expanded={mobileMenuOpen}
           aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
           style={{
-            background: "rgba(255, 255, 255, 0.06)",
+            background: "rgba(var(--ink-rgb), 0.06)",
             border: "1px solid var(--border)",
             borderRadius: "var(--radius-sm)",
             padding: "8px 12px",
-            color: "#ffffff",
+            color: "var(--text)",
             cursor: "pointer",
             display: "flex",
             alignItems: "center",
@@ -110,7 +134,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           }}
         >
           {/* Menu Top Bar */}
-          <div
+          <div className="mobile-menu-heading"
             style={{
               display: "flex",
               alignItems: "center",
@@ -126,21 +150,22 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 alt="CS2KZ"
                 style={{ width: "30px", height: "30px", objectFit: "contain" }}
               />
-              <span style={{ fontWeight: 800, fontSize: "17px", color: "#ffffff" }}>
+              <span style={{ fontWeight: 800, fontSize: "17px", color: "var(--text)" }}>
                 CS2KZ <span style={{ fontWeight: 500, color: "var(--text-subtle)" }}>Viewer</span>
               </span>
             </div>
 
+            {themeToggle}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
               autoFocus aria-label="Close menu"
               style={{
-                background: "rgba(255, 255, 255, 0.08)",
+                background: "rgba(var(--ink-rgb), 0.08)",
                 border: "1px solid var(--border)",
                 borderRadius: "var(--radius-sm)",
                 padding: "8px 14px",
-                color: "#ffffff",
+                color: "var(--text)",
                 fontSize: "14px",
                 fontWeight: 700,
                 cursor: "pointer",
@@ -245,14 +270,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 }}
               >
                 <span>lukewae/kz-dashboard</span>
-                <span style={{ opacity: 0.7 }}>GitHub ↗</span>
+                <span>GitHub ↗</span>
               </a>
             </div>
           </div>
         </div>
       )}
 
-      {/* Desktop Sidebar (100% untouched for PC) */}
+      {/* Desktop sidebar */}
       <aside className="app-sidebar">
         <Link className="sidebar-brand-block" href="/" title="CS2KZ Viewer Home">
           <img
@@ -265,13 +290,16 @@ export function Shell({ children }: { children: React.ReactNode }) {
               flexShrink: 0,
             }}
           />
-          <span style={{ fontWeight: 800, fontSize: "16px", letterSpacing: "0.02em", color: "#ffffff" }}>
+          <span style={{ fontWeight: 800, fontSize: "16px", letterSpacing: "0.02em", color: "var(--text)" }}>
             CS2KZ <span style={{ fontWeight: 500, color: "var(--text-subtle)" }}>Viewer</span>
           </span>
         </Link>
 
         <nav className="sidebar-nav-section">
-          <div className="sidebar-nav-label">Menu</div>
+          <div className="sidebar-menu-heading">
+            <span className="sidebar-nav-label">Menu</span>
+            {themeToggle}
+          </div>
 
           <Link
             aria-current={pathname === "/" ? "page" : undefined}
@@ -319,7 +347,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
           )}
         </nav>
 
-        {/* Bottom Section: Tracker Box & GitHub Repo Info */}
         <div className="sidebar-bottom">
           <UserSteamInput />
 
@@ -338,7 +365,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 transition: "color 0.15s ease",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.color = "#ffffff";
+                e.currentTarget.style.color = "var(--text)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.color = "var(--text-subtle)";
@@ -357,7 +384,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 </svg>
                 <span>kz_dashboard</span>
               </div>
-              <span style={{ fontSize: "var(--type-caption)", opacity: 0.7 }}>@lukewae ↗</span>
+              <span style={{ fontSize: "var(--type-caption)" }}>@lukewae ↗</span>
             </a>
           </div>
         </div>

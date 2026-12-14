@@ -131,7 +131,7 @@ export function MapControls({
                   background: isActive
                     ? "rgba(95, 153, 217, 0.18)"
                     : "var(--panel)",
-                  color: isActive ? "#ffffff" : "var(--text)",
+                  color: "var(--text)",
                   border: isActive
                     ? "1px solid var(--user-blue)"
                     : "1px solid var(--border)",
@@ -151,7 +151,7 @@ export function MapControls({
                     fontSize: "var(--type-caption)",
                     fontWeight: 900,
                     background: isRanked ? "rgba(74, 222, 128, 0.15)" : "rgba(248, 113, 113, 0.15)",
-                    color: isRanked ? "rgb(74, 222, 128)" : "rgb(248, 113, 113)",
+                    color: isRanked ? "var(--success)" : "var(--danger)",
                     border: `1px solid ${isRanked ? "rgba(74, 222, 128, 0.3)" : "rgba(248, 113, 113, 0.3)"}`,
                     flexShrink: 0,
                   }}
@@ -167,7 +167,7 @@ export function MapControls({
                     style={{
                       fontSize: "var(--type-caption)",
                       fontWeight: 800,
-                      color: "#ffffff",
+                      color: "var(--text)",
                       backgroundColor: `color-mix(in srgb, ${tierInfo.color} 40%, var(--bg))`,
                       borderColor: tierInfo.color,
                       padding: "1px 5px",
@@ -196,19 +196,19 @@ export function MapControls({
               gap: "8px",
               marginTop: "4px",
               paddingTop: "8px",
-              borderTop: "1px solid rgba(255, 255, 255, 0.05)",
+              borderTop: "1px solid rgba(var(--ink-rgb), 0.05)",
               fontSize: "var(--type-small)",
               color: "var(--text-subtle)",
             }}
           >
             {mappers && (
               <span>
-                Mapper: <strong style={{ color: "#ffffff", fontWeight: 600 }}>{mappers}</strong>
+                Mapper: <strong style={{ color: "var(--text)", fontWeight: 600 }}>{mappers}</strong>
               </span>
             )}
             {approvedAt && (
               <span>
-                Approved: <strong style={{ color: "#ffffff", fontWeight: 600 }}>{formatDate(approvedAt)}</strong>
+                Approved: <strong style={{ color: "var(--text)", fontWeight: 600 }}>{formatDate(approvedAt)}</strong>
               </span>
             )}
           </div>

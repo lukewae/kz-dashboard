@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "./globals.css";
@@ -13,10 +14,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const saved = (await cookies()).get("cs2kz_theme")?.value;
+  const theme = saved === "white" ? "white" : "dark";
   return (
-    <html lang="en">
-      <body><Shell>{children}</Shell></body>
+    <html lang="en" data-theme={theme}>
+      <body><Shell initialTheme={theme}>{children}</Shell></body>
     </html>
   );
 }

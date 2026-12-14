@@ -327,7 +327,7 @@ export function MapRoulette({
       <div style={{ display: "flex", flexDirection: "column", gap: "6px", width: "100%" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <span style={{ fontSize: "var(--type-caption)", color: "var(--text-subtle)", textTransform: "uppercase" }}>
-            Tier Range: <strong style={{ color: "#ffffff" }}>T{minTier} — T{maxTier}</strong> {minTier === 1 && maxTier === 8 && "(All Tiers)"}
+            Tier Range: <strong style={{ color: "var(--text)" }}>T{minTier} — T{maxTier}</strong> {minTier === 1 && maxTier === 8 && "(All Tiers)"}
           </span>
           {/* Quick Range Reset */}
           {(minTier !== 1 || maxTier !== 8) && (
@@ -413,7 +413,6 @@ export function MapRoulette({
                 borderRadius: "50%",
                 background: "#ffffff",
                 border: "2px solid #18181c",
-                boxShadow: "0 2px 8px rgba(0,0,0,0.8)",
                 cursor: "grab",
                 zIndex: 3,
               }}
@@ -436,7 +435,6 @@ export function MapRoulette({
                 borderRadius: "50%",
                 background: "#ffffff",
                 border: "2px solid #18181c",
-                boxShadow: "0 2px 8px rgba(0,0,0,0.8)",
                 cursor: "grab",
                 zIndex: 4,
               }}
@@ -465,7 +463,7 @@ export function MapRoulette({
                     position: "absolute",
                     left: `${percent}%`,
                     transform: "translateX(-50%)",
-                    color: inRange ? "#ffffff" : "var(--text-subtle)",
+                    color: inRange ? "var(--text)" : "var(--text-subtle)",
                     whiteSpace: "nowrap",
                     fontSize: "var(--type-caption)",
                     fontWeight: 800,
@@ -578,7 +576,7 @@ export function MapRoulette({
                   fontSize: "26px",
                   fontWeight: 800,
                   margin: 0,
-                  color: "#ffffff",
+                  color: "var(--text)",
                   whiteSpace: "nowrap",
                   overflow: "hidden",
                   textOverflow: "ellipsis",
@@ -588,7 +586,7 @@ export function MapRoulette({
                 {selectedCandidate.mapName}
               </h4>
               <span style={{ fontSize: "14.5px", color: "var(--text-subtle)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                Course: <strong style={{ color: "#ffffff", fontWeight: 600 }}>{selectedCandidate.courseName}</strong>
+                Course: <strong style={{ color: "var(--text)", fontWeight: 600 }}>{selectedCandidate.courseName}</strong>
               </span>
               <span style={{ fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>
                 {eligibleCandidates.length} eligible courses ({runType.toUpperCase()})
@@ -609,7 +607,7 @@ export function MapRoulette({
               className="btn-minimal"
               style={{
                 background: isRolling ? "rgba(95, 153, 217, 0.4)" : "var(--user-blue)",
-                color: "#0b1828",
+                color: "var(--on-accent)",
                 borderColor: "var(--user-blue)",
                 fontWeight: 800,
                 padding: "6.5px 13px",
@@ -617,7 +615,6 @@ export function MapRoulette({
                 fontSize: "var(--type-small)",
                 whiteSpace: "nowrap",
                 cursor: isRolling || eligibleCandidates.length === 0 ? "not-allowed" : "pointer",
-                boxShadow: "0 2px 8px rgba(95, 153, 217, 0.3)",
               }}
             >
               {isRolling ? "Rolling..." : "Roll Map"}
@@ -631,8 +628,8 @@ export function MapRoulette({
                 className="btn-minimal"
                 title={`Copy /nominate ${selectedCandidate.mapName}`}
                 style={{
-                  background: copied ? "rgba(74, 222, 128, 0.15)" : "rgba(255, 255, 255, 0.06)",
-                  color: copied ? "rgb(74, 222, 128)" : "#ffffff",
+                  background: copied ? "rgba(74, 222, 128, 0.15)" : "rgba(var(--ink-rgb), 0.06)",
+                  color: copied ? "var(--success)" : "var(--text)",
                   borderColor: copied ? "rgba(74, 222, 128, 0.4)" : "var(--border)",
                   fontWeight: 600,
                   padding: "6.5px 10px",
@@ -651,7 +648,7 @@ export function MapRoulette({
                 prefetch={false}
                 className="btn-minimal"
                 style={{
-                  background: "rgba(255, 255, 255, 0.06)",
+                  background: "rgba(var(--ink-rgb), 0.06)",
                   color: "var(--text)",
                   borderColor: "var(--border)",
                   fontWeight: 600,
