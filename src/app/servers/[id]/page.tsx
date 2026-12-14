@@ -70,13 +70,12 @@ export default async function ServerDetailPage({
         <Link
           href="/servers"
           style={{
-            fontSize: "12px",
+            fontSize: "var(--type-body)",
             color: "var(--text-muted)",
             textDecoration: "none",
             display: "inline-flex",
             alignItems: "center",
             gap: "4px",
-            fontFamily: "monospace",
           }}
         >
           <span>←</span>

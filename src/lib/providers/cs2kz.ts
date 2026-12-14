@@ -1,3 +1,4 @@
+import { createMapCatalog } from "./mapCatalog";
 import { KzDataProvider, KzMap, KzPlayer, KzRecord, KzServer, KzSteamProfile, Mode, Page, RecordsQuery } from "@/lib/types";
 import { sanitizeSteamId } from "@/lib/format";
 
@@ -54,14 +55,9 @@ function page<T>(raw: unknown): Page<T> {
   };
 }
 
-function validMap(value: unknown): value is KzMap {
-  return (
-    !!value &&
-    typeof value === "object" &&
-    typeof (value as { name?: unknown }).name === "string" &&
-    Array.isArray((value as { courses?: unknown }).courses)
-  );
-}
+const readMaps = createMapCatalog((offset, limit) =>
+  request<Page<KzMap>>("/maps", { limit, offset }, { fresh: true })
+);
 
 /**
  * Resolves high-resolution workshop thumbnail URLs directly from Steam's CDN
@@ -117,7 +113,7 @@ async function attachSteamImages(maps: KzMap[]): Promise<KzMap[]> {
   // Attach resolved image URLs
   return maps.map((m) => ({
     ...m,
-    image_url:
+    image_url: m.image_url ||
       (m.workshop_id ? workshopImageCache.get(m.workshop_id)?.url : null) ||
       `https://github.com/kzglobalteam/cs2kz-images/raw/public/webp/medium/${encodeURIComponent(m.name)}/1.webp`,
   }));
@@ -128,15 +124,7 @@ export const cs2kzProvider: KzDataProvider = {
 
   async getAllMaps(options: { attachImages?: boolean } = {}): Promise<KzMap[]> {
     try {
-      const data = page<unknown>(
-        await request<unknown>("/maps", {
-          limit: 100,
-          offset: 0,
-        })
-      );
-      const valid = data.values
-        .filter(validMap)
-        .filter((m) => m.state?.toLowerCase() !== "invalid");
+      const valid = await readMaps();
       return options.attachImages === false ? valid : await attachSteamImages(valid);
     } catch (err) {
       console.error("Failed to fetch maps from CS2KZ API:", err);
@@ -146,18 +134,9 @@ export const cs2kzProvider: KzDataProvider = {
 
   async searchMaps(query: string): Promise<KzMap[]> {
     try {
-      const trimmed = query.trim();
-      const data = page<unknown>(
-        await request<unknown>("/maps", {
-          name: trimmed || undefined,
-          limit: 100,
-          offset: 0,
-        })
-      );
-      const valid = data.values
-        .filter(validMap)
-        .filter((m) => m.state?.toLowerCase() !== "invalid");
-      return await attachSteamImages(valid);
+      const term = query.trim().toLowerCase();
+      const maps = await readMaps();
+      return attachSteamImages(maps.filter(map => map.name.toLowerCase().includes(term)));
     } catch (err) {
       console.error("Failed to search maps from CS2KZ API:", err);
       return [];
@@ -167,12 +146,8 @@ export const cs2kzProvider: KzDataProvider = {
   async getMap(name: string): Promise<KzMap | null> {
     try {
       const cleanName = decodeURIComponent(name).trim();
-      const maps = await this.searchMaps(cleanName);
-      const exact = maps.find((m) => m.name.toLowerCase() === cleanName.toLowerCase());
-      if (exact) return exact;
-
-      const all = await this.getAllMaps();
-      return all.find((m) => m.name.toLowerCase() === cleanName.toLowerCase()) ?? null;
+      const exact = (await readMaps()).find(map => map.name.toLowerCase() === cleanName.toLowerCase());
+      return exact ? (await attachSteamImages([exact]))[0] : null;
     } catch (err) {
       console.error(`Failed to get map "${name}" from CS2KZ API:`, err);
       return null;

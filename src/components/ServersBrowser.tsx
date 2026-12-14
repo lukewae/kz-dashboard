@@ -229,7 +229,6 @@ export function ServerMapThumb({
         <span
           style={{
             fontSize: size === "sm" ? "9px" : "9.5px",
-            fontFamily: "monospace",
             color: "#ffffff",
             fontWeight: 700,
             overflow: "hidden",
@@ -389,7 +388,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
             <input
               type="text"
               className="sidebar-user-input"
-              style={{ width: "100%", padding: "8px 14px", fontSize: "12px" }}
+              style={{ width: "100%", padding: "8px 14px", fontSize: "var(--type-body)" }}
               placeholder="Search by server name, current map, host IP, or city..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -408,7 +407,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "6px",
-                fontSize: "11px",
+                fontSize: "var(--type-small)",
                 padding: "6px 12px",
                 fontWeight: 600,
                 background: hasPlayersOnly ? "rgba(95, 153, 217, 0.2)" : "rgba(255, 255, 255, 0.04)",
@@ -433,11 +432,11 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
             {/* Sort Selector */}
             <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
               <span className="pill-label">Sort:</span>
-              <select
+              <select aria-label="Sort servers"
                 className="select-control"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                style={{ padding: "6px 10px", fontSize: "12px" }}
+                style={{ padding: "6px 10px", fontSize: "var(--type-body)" }}
               >
                 <option value="players-desc">Most Players</option>
                 <option value="name-asc">Server Name (A → Z)</option>
@@ -478,7 +477,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                   alignItems: "center",
                   gap: "6px",
                   padding: "4px 10px",
-                  fontSize: "11px",
+                  fontSize: "var(--type-small)",
                   fontWeight: isActive ? 700 : 500,
                   color: isFavTab && !isActive ? "rgb(251, 191, 36)" : undefined,
                   borderColor: isFavTab && !isActive ? "rgba(251, 191, 36, 0.4)" : undefined,
@@ -497,7 +496,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                 )}
                 <span>{tab.label}</span>
                 {isFavTab && favorites.length > 0 && (
-                  <span style={{ fontSize: "9.5px", opacity: 0.8, fontFamily: "monospace", marginLeft: "2px" }}>
+                  <span style={{ fontSize: "var(--type-caption)", opacity: 0.8, marginLeft: "2px" }}>
                     ({favorites.length})
                   </span>
                 )}
@@ -518,8 +517,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                 background: "transparent",
                 border: "none",
                 color: "var(--user-blue)",
-                fontSize: "11px",
-                fontFamily: "monospace",
+                fontSize: "var(--type-small)",
                 cursor: "pointer",
                 padding: "4px 6px",
               }}
@@ -542,7 +540,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
           padding: "0 4px",
         }}
       >
-        <span style={{ fontSize: "12px", color: "var(--text-subtle)", fontFamily: "monospace" }}>
+        <span style={{ fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>
           Showing <strong style={{ color: "#ffffff" }}>{filteredServers.length}</strong> online servers
           {selectedRegion !== "all" && (
             <span style={{ opacity: 0.75 }}> · {REGION_TABS.find((r) => r.code === selectedRegion)?.label}</span>
@@ -643,7 +641,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                     </div>
 
                     {/* Region / Flag & Host IP */}
-                    <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", fontSize: "11.5px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", fontSize: "var(--type-small)" }}>
                       <CountryFlag countryCode={normalized.countryCode} size="sm" />
                       <span style={{ color: "var(--text-subtle)", fontWeight: 600 }}>
                         {locationText}
@@ -651,9 +649,8 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                       <span style={{ color: "rgba(255, 255, 255, 0.15)" }}>•</span>
                       <span
                         style={{
-                          fontFamily: "ui-monospace, monospace",
                           color: "var(--text-muted)",
-                          fontSize: "10.5px",
+                          fontSize: "var(--type-caption)",
                         }}
                       >
                         {server.host}:{server.port}
@@ -661,7 +658,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                     </div>
 
                     {/* Current Map Name Link */}
-                    <div style={{ fontSize: "11px", color: "var(--text-subtle)", marginTop: "2px" }}>
+                    <div style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)", marginTop: "2px" }}>
                       Map:{" "}
                       <Link
                         href={`/servers/${server.id}`}
@@ -678,7 +675,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
 
                 {/* Middle: Player Meter Progress Bar */}
                 <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "11px", fontFamily: "monospace" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "var(--type-small)" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                       <span
                         style={{
@@ -694,7 +691,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                         {numPlayers} / {maxPlayers} Players
                       </span>
                     </div>
-                    <span style={{ color: "var(--text-subtle)", fontSize: "10.5px" }}>
+                    <span style={{ color: "var(--text-subtle)", fontSize: "var(--type-caption)" }}>
                       {percent}% full
                     </span>
                   </div>
@@ -748,9 +745,8 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                       gap: "6px",
                       padding: "6px 10px",
                       borderRadius: "4px",
-                      fontSize: "11px",
+                      fontSize: "var(--type-small)",
                       fontWeight: 700,
-                      fontFamily: "ui-monospace, monospace",
                       background: isCopied ? "rgba(74, 222, 128, 0.2)" : "rgba(255, 255, 255, 0.05)",
                       border: `1px solid ${isCopied ? "rgb(74, 222, 128)" : "var(--border)"}`,
                       color: isCopied ? "rgb(74, 222, 128)" : "#ffffff",
@@ -771,9 +767,8 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                     prefetch={false}
                     style={{
                       padding: "6px 10px",
-                      fontSize: "11px",
+                      fontSize: "var(--type-small)",
                       fontWeight: 600,
-                      fontFamily: "monospace",
                       background: "rgba(255, 255, 255, 0.06)",
                       border: "1px solid var(--border)",
                       borderRadius: "4px",
@@ -794,11 +789,11 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
                     className="btn-minimal"
                     style={{
                       padding: "6px 12px",
-                      fontSize: "11.5px",
+                      fontSize: "var(--type-small)",
                       fontWeight: 700,
                       background: "var(--user-blue)",
                       borderColor: "var(--user-blue)",
-                      color: "#ffffff",
+                      color: "#0b1828",
                       textDecoration: "none",
                       display: "inline-flex",
                       alignItems: "center",
@@ -829,7 +824,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
           <h4 style={{ fontSize: "15px", color: "#ffffff", margin: "0 0 6px 0" }}>
             {selectedRegion === "favorites" ? "No favorite servers added yet" : "No online servers found"}
           </h4>
-          <p style={{ fontSize: "12px", margin: 0 }}>
+          <p style={{ fontSize: "var(--type-body)", margin: 0 }}>
             {selectedRegion === "favorites"
               ? "Click the star (☆) on any server card to add it to your favorites list."
               : 'Try clearing your search query or selecting "All Regions".'}
@@ -842,7 +837,7 @@ export function ServersBrowser({ initialServers }: { initialServers: KzServer[] 
               handleSelectRegion("all");
               setHasPlayersOnly(false);
             }}
-            style={{ marginTop: "14px", padding: "6px 14px", fontSize: "12px" }}
+            style={{ marginTop: "14px", padding: "6px 14px", fontSize: "var(--type-body)" }}
           >
             Clear All Filters
           </button>

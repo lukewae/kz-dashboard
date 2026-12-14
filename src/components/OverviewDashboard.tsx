@@ -38,7 +38,8 @@ export function OverviewDashboard({
   const [userRecords, setUserRecords] = useState<KzRecord[]>([]);
   const [userRecordsLoading, setUserRecordsLoading] = useState(false);
   const { isFavorite, toggleFavorite, favorites } = useFavoriteServers();
-  const [isFavoritesOpen, setIsFavoritesOpen] = useState(true);
+  const [favoritesOpen, setFavoritesOpen] = useState<boolean>();
+  const isFavoritesOpen = favoritesOpen ?? favorites.length > 0;
   const [copiedServerId, setCopiedServerId] = useState<number | null>(null);
 
   // Recent WRs are useful secondary content, but the upstream endpoint can be
@@ -321,7 +322,7 @@ export function OverviewDashboard({
       : null;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "32px", paddingTop: "16px" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
       {/* 1. Unboxed Scaled-Up Hero Header */}
       <div
         style={{
@@ -363,7 +364,6 @@ export function OverviewDashboard({
                   justifyContent: "center",
                   fontWeight: 700,
                   fontSize: "20px",
-                  fontFamily: "monospace",
                   flexShrink: 0,
                 }}
               >
@@ -381,21 +381,20 @@ export function OverviewDashboard({
                   <span
                     style={{
                       fontSize: "15px",
-                      fontFamily: "ui-monospace, monospace",
-                      color: userRankInfo.color,
+                      color: `color-mix(in srgb, ${userRankInfo.color} 52%, white)`,
                     }}
                   >
                     <span style={{ fontWeight: 700 }}>{formattedPoints}</span>{" "}
-                    <span style={{ fontWeight: 400, opacity: 0.9, color: userRankInfo.color }}>Points</span>
+                    <span style={{ fontWeight: 400, opacity: 0.9, color: `color-mix(in srgb, ${userRankInfo.color} 52%, white)` }}>Points</span>
                   </span>
 
                   <span
                     className="tag-badge"
                     style={{
-                      fontSize: "10px",
+                      fontSize: "var(--type-caption)",
                       fontWeight: 800,
                       color: "#ffffff",
-                      backgroundColor: userRankInfo.color,
+                      backgroundColor: `color-mix(in srgb, ${userRankInfo.color} 40%, var(--bg))`,
                       borderColor: userRankInfo.color,
                       padding: "2px 7px",
                     }}
@@ -410,9 +409,8 @@ export function OverviewDashboard({
                         display: "flex",
                         alignItems: "center",
                         gap: "6px",
-                        fontSize: "13px",
+                        fontSize: "var(--type-control)",
                         color: "var(--text-subtle)",
-                        fontFamily: "monospace",
                       }}
                     >
                       <span style={{ color: "rgba(255, 255, 255, 0.2)" }}>•</span>
@@ -425,10 +423,10 @@ export function OverviewDashboard({
                       <span
                         className="tag-badge"
                         style={{
-                          fontSize: "9.5px",
+                          fontSize: "var(--type-caption)",
                           fontWeight: 800,
                           color: "#ffffff",
-                          backgroundColor: nextRankGoal.nextRank.color,
+                          backgroundColor: `color-mix(in srgb, ${nextRankGoal.nextRank.color} 40%, var(--bg))`,
                           borderColor: nextRankGoal.nextRank.color,
                           padding: "1px 6px",
                           borderRadius: "3px",
@@ -445,10 +443,10 @@ export function OverviewDashboard({
         ) : (
           <div>
             <h1 style={{ fontSize: "32px", fontWeight: 400, margin: "0 0 6px 0", color: "#ffffff", letterSpacing: "-0.015em" }}>
-              Welcome to <span style={{ fontWeight: 600 }}>CS2KZ Viewer</span>
+              <span style={{ fontWeight: 650 }}>Overview</span>
             </h1>
-            <p style={{ margin: 0, fontSize: "13px", color: "var(--text-muted)" }}>
-              Enter your SteamID in the sidebar to track completion stats, rating points, and personal leaderboard records.
+            <p style={{ margin: 0, fontSize: "var(--type-control)", color: "var(--text-muted)" }}>
+              Connect Steam to track map completions, ratings and personal records.
             </p>
           </div>
         )}
@@ -482,12 +480,12 @@ export function OverviewDashboard({
               className="btn-minimal"
               style={{
                 background: "var(--user-blue)",
-                color: "#ffffff",
+                color: "#0b1828",
                 borderColor: "var(--user-blue)",
                 fontWeight: 700,
                 padding: "7px 16px",
                 borderRadius: "4px",
-                fontSize: "12px",
+                fontSize: "var(--type-body)",
               }}
             >
               View Profile ↗
@@ -496,11 +494,11 @@ export function OverviewDashboard({
         </div>
       </div>
 
-      {/* 2. Featured Grid: Map Roulette (Practice) & Rating Progression (WIP Graph) */}
+      {/* 2. Practice and player activity */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(420px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 500px), 1fr))",
           gap: "24px",
           alignItems: "stretch",
         }}
@@ -516,19 +514,17 @@ export function OverviewDashboard({
           />
         </div>
 
-        {/* Right Column: Player Activity Heatmap & Notable Milestones */}
-        <div style={{ height: "100%" }}>
+        {hydratedSteamId && <div style={{ height: "100%" }}>
           <PlayerActivityWidget
             userRecords={userRecords}
             userSteamId={hydratedSteamId}
             mode={mode}
             mapImageMap={mapImageMap}
           />
-        </div>
+        </div>}
       </div>
 
-      {/* 3. Unfinished Maps & Courses Progress Widget (Collapsible) */}
-      <div
+      {hydratedSteamId && <div
         style={{
           background: "var(--surface)",
           border: "1px solid var(--border)",
@@ -565,7 +561,7 @@ export function OverviewDashboard({
                 background: isIncompleteOpen ? "rgba(95, 153, 217, 0.2)" : "rgba(255, 255, 255, 0.06)",
                 border: `1px solid ${isIncompleteOpen ? "var(--user-blue)" : "var(--border)"}`,
                 color: isIncompleteOpen ? "#ffffff" : "var(--user-blue)",
-                fontSize: "10px",
+                fontSize: "var(--type-caption)",
                 transition: "transform 0.2s ease, background 0.2s ease",
                 transform: isIncompleteOpen ? "rotate(180deg)" : "rotate(0deg)",
               }}
@@ -573,13 +569,13 @@ export function OverviewDashboard({
               ▼
             </span>
 
-            <h3 style={{ fontSize: "14px", fontWeight: 700, margin: 0, color: "#ffffff", letterSpacing: "0.02em" }}>
-              Remaining Incomplete Maps
-            </h3>
+            <h2 className="module-title">
+              Unfinished maps
+            </h2>
             {hydratedSteamId && (
               <>
-                <span style={{ fontSize: "12px", color: "var(--text-subtle)" }}>•</span>
-                <span style={{ fontSize: "12.5px", color: "#ffffff", fontWeight: 600, fontFamily: "ui-monospace, monospace" }}>
+                <span style={{ fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>•</span>
+                <span style={{ fontSize: "var(--type-body)", color: "#ffffff", fontWeight: 600 }}>
                   {incompleteRankedCourses.items.length} remaining
                 </span>
               </>
@@ -589,13 +585,13 @@ export function OverviewDashboard({
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             {hydratedSteamId ? (
               <>
-                <span style={{ fontSize: "12px", color: "var(--text-muted)", fontFamily: "ui-monospace, monospace" }}>
+                <span style={{ fontSize: "var(--type-body)", color: "var(--text-muted)" }}>
                   {incompleteRankedCourses.completed} / {incompleteRankedCourses.total} Completed ({incompleteRankedCourses.percent}%)
                 </span>
                 <Link
                   href={`/profile/${encodeURIComponent(hydratedSteamId)}?mode=${mode}`}
                   prefetch={false}
-                  style={{ fontSize: "11px", color: "var(--user-blue)", textDecoration: "none", fontFamily: "monospace", fontWeight: 600 }}
+                  style={{ fontSize: "var(--type-small)", color: "var(--user-blue)", textDecoration: "none", fontWeight: 600 }}
                   className="hover-underline"
                   onClick={(e) => e.stopPropagation()}
                 >
@@ -603,18 +599,17 @@ export function OverviewDashboard({
                 </Link>
               </>
             ) : (
-              <span style={{ fontSize: "12px", color: "var(--text-subtle)", fontFamily: "monospace" }}>
+              <span style={{ fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>
                 {mode === "classic" ? "CLASSIC KZ" : "VANILLA KZ"}
               </span>
             )}
 
-            <button
+            <button aria-expanded={isIncompleteOpen}
               type="button"
               className="btn-minimal"
               style={{
-                fontSize: "11.5px",
+                fontSize: "var(--type-small)",
                 padding: "3px 10px",
-                fontFamily: "ui-monospace, monospace",
                 fontWeight: 700,
                 color: isIncompleteOpen ? "#ffffff" : "var(--text)",
                 background: isIncompleteOpen ? "rgba(95, 153, 217, 0.2)" : "rgba(255, 255, 255, 0.06)",
@@ -630,7 +625,7 @@ export function OverviewDashboard({
               }}
             >
               <span>{isIncompleteOpen ? "Collapse" : "Expand List"}</span>
-              <span style={{ fontSize: "9px", color: "var(--user-blue)" }}>{isIncompleteOpen ? "▲" : "▼"}</span>
+              <span style={{ fontSize: "var(--type-caption)", color: "var(--user-blue)" }}>{isIncompleteOpen ? "▲" : "▼"}</span>
             </button>
           </div>
         </div>
@@ -663,14 +658,14 @@ export function OverviewDashboard({
             {/* Unfinished Courses Grid */}
             {hydratedSteamId ? (
               userRecordsLoading ? (
-                <div style={{ padding: "20px 0", textAlign: "center", color: "var(--text-subtle)", fontSize: "12px" }}>
+                <div style={{ padding: "20px 0", textAlign: "center", color: "var(--text-subtle)", fontSize: "var(--type-body)" }}>
                   Checking map completion status...
                 </div>
               ) : incompleteRankedCourses.items.length > 0 ? (
                 <div
                   style={{
                     display: "grid",
-                    gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
+                    gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 200px), 1fr))",
                     gap: "10px",
                     maxHeight: "220px",
                     overflowY: "auto",
@@ -735,7 +730,7 @@ export function OverviewDashboard({
                               style={{
                                 color: "#ffffff",
                                 fontWeight: 700,
-                                fontSize: "12px",
+                                fontSize: "var(--type-body)",
                                 whiteSpace: "nowrap",
                                 overflow: "hidden",
                                 textOverflow: "ellipsis",
@@ -747,10 +742,10 @@ export function OverviewDashboard({
                               className="tag-badge"
                               style={{
                                 padding: "1px 4px",
-                                fontSize: "8.5px",
+                                fontSize: "var(--type-caption)",
                                 fontWeight: 800,
                                 color: "#ffffff",
-                                backgroundColor: tierInfo.color,
+                                backgroundColor: `color-mix(in srgb, ${tierInfo.color} 40%, var(--bg))`,
                                 borderColor: tierInfo.color,
                                 flexShrink: 0,
                               }}
@@ -758,7 +753,7 @@ export function OverviewDashboard({
                               {tierInfo.short}
                             </span>
                           </div>
-                          <span style={{ fontSize: "10.5px", color: "var(--text-subtle)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                          <span style={{ fontSize: "var(--type-caption)", color: "var(--text-subtle)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                             {course.courseName}
                           </span>
                         </div>
@@ -767,18 +762,18 @@ export function OverviewDashboard({
                   })}
                 </div>
               ) : (
-                <div style={{ padding: "20px 0", textAlign: "center", color: "rgb(74, 222, 128)", fontSize: "13px", fontWeight: 600 }}>
+                <div style={{ padding: "20px 0", textAlign: "center", color: "rgb(74, 222, 128)", fontSize: "var(--type-control)", fontWeight: 600 }}>
                   🏆 All ranked courses completed for this mode!
                 </div>
               )
             ) : (
-              <div style={{ padding: "16px 0", color: "var(--text-muted)", fontSize: "12px" }}>
+              <div style={{ padding: "16px 0", color: "var(--text-muted)", fontSize: "var(--type-body)" }}>
                 Enter your Steam ID to view and track your remaining incomplete maps for practice and completion goals.
               </div>
             )}
           </>
         )}
-      </div>
+      </div>}
 
       {/* 4. Favorite Servers Dropdown Widget */}
       <div
@@ -804,7 +799,7 @@ export function OverviewDashboard({
             cursor: "pointer",
             userSelect: "none",
           }}
-          onClick={() => setIsFavoritesOpen((prev) => !prev)}
+          onClick={() => setFavoritesOpen(!isFavoritesOpen)}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <span
@@ -818,7 +813,7 @@ export function OverviewDashboard({
                 background: isFavoritesOpen ? "rgba(251, 191, 36, 0.2)" : "rgba(255, 255, 255, 0.06)",
                 border: `1px solid ${isFavoritesOpen ? "rgb(251, 191, 36)" : "var(--border)"}`,
                 color: isFavoritesOpen ? "rgb(251, 191, 36)" : "var(--text-subtle)",
-                fontSize: "10px",
+                fontSize: "var(--type-caption)",
                 transition: "transform 0.2s ease, background 0.2s ease",
                 transform: isFavoritesOpen ? "rotate(180deg)" : "rotate(0deg)",
               }}
@@ -828,12 +823,12 @@ export function OverviewDashboard({
 
             <span style={{ fontSize: "15px", color: "rgb(251, 191, 36)" }}>★</span>
 
-            <h3 style={{ fontSize: "14px", fontWeight: 700, margin: 0, color: "#ffffff", letterSpacing: "0.02em" }}>
-              Favorite Servers
-            </h3>
+            <h2 className="module-title">
+              Favorite servers
+            </h2>
 
-            <span style={{ fontSize: "12px", color: "var(--text-subtle)" }}>•</span>
-            <span style={{ fontSize: "12.5px", color: "#ffffff", fontWeight: 600, fontFamily: "ui-monospace, monospace" }}>
+            <span style={{ fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>•</span>
+            <span style={{ fontSize: "var(--type-body)", color: "#ffffff", fontWeight: 600 }}>
               {favoriteServersList.length} {favoriteServersList.length === 1 ? "Server" : "Servers"}
             </span>
           </div>
@@ -841,20 +836,19 @@ export function OverviewDashboard({
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             <Link
               href="/servers"
-              style={{ fontSize: "11.5px", color: "var(--user-blue)", textDecoration: "none", fontFamily: "monospace", fontWeight: 600 }}
+              style={{ fontSize: "var(--type-small)", color: "var(--user-blue)", textDecoration: "none", fontWeight: 600 }}
               className="hover-underline"
               onClick={(e) => e.stopPropagation()}
             >
               Browse All Servers →
             </Link>
 
-            <button
+            <button aria-expanded={isFavoritesOpen}
               type="button"
               className="btn-minimal"
               style={{
-                fontSize: "11.5px",
+                fontSize: "var(--type-small)",
                 padding: "3px 10px",
-                fontFamily: "ui-monospace, monospace",
                 fontWeight: 700,
                 color: isFavoritesOpen ? "#ffffff" : "var(--text)",
                 background: isFavoritesOpen ? "rgba(95, 153, 217, 0.2)" : "rgba(255, 255, 255, 0.06)",
@@ -866,11 +860,11 @@ export function OverviewDashboard({
               }}
               onClick={(e) => {
                 e.stopPropagation();
-                setIsFavoritesOpen((prev) => !prev);
+                setFavoritesOpen(!isFavoritesOpen);
               }}
             >
               <span>{isFavoritesOpen ? "Collapse" : "Expand"}</span>
-              <span style={{ fontSize: "9px", color: "var(--user-blue)" }}>{isFavoritesOpen ? "▲" : "▼"}</span>
+              <span style={{ fontSize: "var(--type-caption)", color: "var(--user-blue)" }}>{isFavoritesOpen ? "▲" : "▼"}</span>
             </button>
           </div>
         </div>
@@ -882,7 +876,7 @@ export function OverviewDashboard({
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(360px, 1fr))",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 360px), 1fr))",
                   gap: "14px",
                 }}
               >
@@ -920,7 +914,7 @@ export function OverviewDashboard({
                               href={`/servers/${server.id}`}
                               prefetch={false}
                               style={{
-                                fontSize: "13px",
+                                fontSize: "var(--type-control)",
                                 fontWeight: 700,
                                 color: "#ffffff",
                                 overflow: "hidden",
@@ -950,7 +944,7 @@ export function OverviewDashboard({
                             </button>
                           </div>
 
-                          <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11px", color: "var(--text-subtle)" }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "var(--type-small)", color: "var(--text-subtle)" }}>
                             <CountryFlag countryCode={normalized.countryCode} size="sm" />
                             <span style={{ fontWeight: 600 }}>{formatLocation(normalized.countryCode, normalized.region)}</span>
                             <span>•</span>
@@ -963,7 +957,7 @@ export function OverviewDashboard({
 
                       {/* Player Progress Bar */}
                       <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10.5px", fontFamily: "monospace" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--type-caption)" }}>
                           <span style={{ color: numPlayers > 0 ? "rgb(74, 222, 128)" : "var(--text-subtle)", fontWeight: 600 }}>
                             {numPlayers} / {maxPlayers} Players
                           </span>
@@ -986,9 +980,8 @@ export function OverviewDashboard({
                             gap: "5px",
                             padding: "4px 8px",
                             borderRadius: "3px",
-                            fontSize: "10.5px",
+                            fontSize: "var(--type-caption)",
                             fontWeight: 700,
-                            fontFamily: "ui-monospace, monospace",
                             background: isCopied ? "rgba(74, 222, 128, 0.2)" : "rgba(255, 255, 255, 0.05)",
                             border: `1px solid ${isCopied ? "rgb(74, 222, 128)" : "var(--border)"}`,
                             color: isCopied ? "rgb(74, 222, 128)" : "#ffffff",
@@ -1008,11 +1001,11 @@ export function OverviewDashboard({
                           className="btn-minimal"
                           style={{
                             padding: "4px 10px",
-                            fontSize: "10.5px",
+                            fontSize: "var(--type-caption)",
                             fontWeight: 700,
                             background: "var(--user-blue)",
                             borderColor: "var(--user-blue)",
-                            color: "#ffffff",
+                            color: "#0b1828",
                             textDecoration: "none",
                           }}
                         >
@@ -1036,11 +1029,11 @@ export function OverviewDashboard({
                 }}
               >
                 <div style={{ fontSize: "20px", color: "rgb(251, 191, 36)" }}>☆</div>
-                <div style={{ fontSize: "13px", color: "#ffffff", fontWeight: 600 }}>No favorite servers added yet</div>
-                <p style={{ fontSize: "11.5px", margin: 0, maxWidth: "420px", color: "var(--text-muted)" }}>
+                <div style={{ fontSize: "var(--type-control)", color: "#ffffff", fontWeight: 600 }}>No favorite servers added yet</div>
+                <p style={{ fontSize: "var(--type-small)", margin: 0, maxWidth: "420px", color: "var(--text-muted)" }}>
                   Star servers on the <Link href="/servers" style={{ color: "var(--user-blue)", textDecoration: "none", fontWeight: 600 }}>Servers page</Link> to monitor them directly from your dashboard.
                 </p>
-                <Link href="/servers" className="btn-minimal" style={{ marginTop: "6px", fontSize: "11px", padding: "5px 12px" }}>
+                <Link href="/servers" className="btn-minimal" style={{ marginTop: "6px", fontSize: "var(--type-small)", padding: "5px 12px" }}>
                   Browse Servers →
                 </Link>
               </div>
@@ -1060,13 +1053,13 @@ export function OverviewDashboard({
       >
         {/* Left Column: Recent World Records (Compact Individual Cards) */}
         <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: "2px" }}>
-            <h3 style={{ fontSize: "13px", fontWeight: 700, margin: 0, textTransform: "uppercase", letterSpacing: "0.04em", color: "#ffffff" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "6px", paddingBottom: "2px" }}>
+            <h2 className="module-title">
               Recent World Records
-            </h3>
+            </h2>
             <Link
               href={`/leaderboards?mode=${mode}`}
-              style={{ fontSize: "11px", color: "var(--text-subtle)", textDecoration: "none", fontFamily: "monospace" }}
+              style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)", textDecoration: "none" }}
               className="hover-underline"
             >
               All Leaderboards →
@@ -1104,7 +1097,7 @@ export function OverviewDashboard({
                     borderRadius: "var(--radius-md)",
                     transition: "border-color 0.15s ease",
                   }}
-                  className="hover-card-border"
+                  className="hover-card-border record-preview"
                 >
                   {/* Left Side: Map Thumbnail Image */}
                   <Link
@@ -1134,7 +1127,8 @@ export function OverviewDashboard({
                         display: "block",
                       }}
                       onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).src = getMapImageUrl(mapName);
+                        const fallback = getMapImageUrl(mapName);
+                        if (e.currentTarget.src !== fallback) e.currentTarget.src = fallback;
                       }}
                     />
                   </Link>
@@ -1176,10 +1170,10 @@ export function OverviewDashboard({
                           className="tag-badge"
                           style={{
                             padding: "2px 7px",
-                            fontSize: "10px",
+                            fontSize: "var(--type-caption)",
                             fontWeight: 800,
                             color: "#ffffff",
-                            backgroundColor: tierInfo.color,
+                            backgroundColor: `color-mix(in srgb, ${tierInfo.color} 40%, var(--bg))`,
                             borderColor: tierInfo.color,
                           }}
                         >
@@ -1193,7 +1187,7 @@ export function OverviewDashboard({
                     </div>
 
                     {/* Bottom Row: Player PFP + Name + Relative Time */}
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", fontSize: "12px", color: "var(--text-subtle)" }}>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "6px", minWidth: 0 }}>
                         {playerAvatar ? (
                           <img
@@ -1219,9 +1213,10 @@ export function OverviewDashboard({
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
-                              fontSize: "9px",
+                              fontSize: "var(--type-caption)",
+                              whiteSpace: "nowrap",
+                              flexShrink: 0,
                               fontWeight: 700,
-                              fontFamily: "monospace",
                             }}
                           >
                             KZ
@@ -1233,7 +1228,7 @@ export function OverviewDashboard({
                             className={`player-link ${isCurrentUser ? "current-user-link" : ""}`}
                             href={`/profile/${cleanPlayerId}?mode=${mode}`}
                             prefetch={false}
-                            style={{ fontSize: "12px", fontWeight: 600 }}
+                            style={{ fontSize: "var(--type-body)", fontWeight: 600 }}
                           >
                             {r.player?.name || cleanPlayerId}
                             {isCurrentUser && <span className="current-user-tag" style={{ marginLeft: "4px" }}>YOU</span>}
@@ -1269,7 +1264,7 @@ export function OverviewDashboard({
                           </a>
                         )}
 
-                        <span className="mono" style={{ fontSize: "11px", color: "var(--text-subtle)", flexShrink: 0 }}>
+                        <span className="mono" style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)", flexShrink: 0 }}>
                           {relativeTime}
                         </span>
                       </div>
@@ -1289,13 +1284,13 @@ export function OverviewDashboard({
 
         {/* Right Column: Top Players by Rating (Matching Cards) */}
         <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: "2px" }}>
-            <h3 style={{ fontSize: "13px", fontWeight: 700, margin: 0, textTransform: "uppercase", letterSpacing: "0.04em", color: "#ffffff" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "6px", paddingBottom: "2px" }}>
+            <h2 className="module-title">
               Top Players by Rating
-            </h3>
+            </h2>
             <Link
               href={`/leaderboards?mode=${mode}`}
-              style={{ fontSize: "11px", color: "var(--text-subtle)", textDecoration: "none", fontFamily: "monospace" }}
+              style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)", textDecoration: "none" }}
               className="hover-underline"
             >
               Full Leaderboard →
@@ -1369,7 +1364,6 @@ export function OverviewDashboard({
                           fontSize: "14px",
                           fontWeight: 700,
                           color: "var(--text-subtle)",
-                          fontFamily: "monospace",
                         }}
                       >
                         KZ
@@ -1385,8 +1379,9 @@ export function OverviewDashboard({
                         <span
                           className="mono"
                           style={{
-                            fontSize: "12px",
+                            fontSize: "var(--type-body)",
                             fontWeight: 700,
+                            whiteSpace: "nowrap",
                             color: isCurrentUser ? "var(--user-blue)" : rankColor,
                           }}
                         >
@@ -1416,10 +1411,10 @@ export function OverviewDashboard({
                         className="tag-badge"
                         style={{
                           padding: "2px 7px",
-                          fontSize: "10px",
+                          fontSize: "var(--type-caption)",
                           fontWeight: 800,
                           color: "#ffffff",
-                          backgroundColor: rankInfo.color,
+                          backgroundColor: `color-mix(in srgb, ${rankInfo.color} 40%, var(--bg))`,
                           borderColor: rankInfo.color,
                           flexShrink: 0,
                         }}
@@ -1429,22 +1424,21 @@ export function OverviewDashboard({
                     </div>
 
                     {/* Bottom Row: Rating Points + Mode */}
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", fontSize: "12px", color: "var(--text-subtle)" }}>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                         <span
                           className="mono"
                           style={{
-                            fontSize: "13px",
-                            fontFamily: "ui-monospace, monospace",
-                            color: rankInfo.color,
+                            fontSize: "var(--type-control)",
+                            color: `color-mix(in srgb, ${rankInfo.color} 52%, white)`,
                           }}
                         >
                           <span style={{ fontWeight: 700 }}>{formattedPlayerPoints}</span>{" "}
-                          <span style={{ fontWeight: 400, opacity: 0.9, color: rankInfo.color }}>Points</span>
+                          <span style={{ fontWeight: 400, opacity: 0.9, color: `color-mix(in srgb, ${rankInfo.color} 52%, white)` }}>Points</span>
                         </span>
                       </div>
 
-                      <span className="mono" style={{ fontSize: "11px", color: "var(--text-subtle)", flexShrink: 0 }}>
+                      <span className="mono" style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)", flexShrink: 0 }}>
                         {mode === "classic" ? "CKZ" : "VNL"}
                       </span>
                     </div>

@@ -170,7 +170,7 @@ export function UserSteamInput() {
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
             ) : (
-              <span style={{ fontSize: "14px", fontFamily: "monospace", color: "var(--text-subtle)", fontWeight: 700 }}>
+              <span style={{ fontSize: "14px", color: "var(--text-subtle)", fontWeight: 700 }}>
                 {displayName.slice(0, 1).toUpperCase()}
               </span>
             )}
@@ -180,7 +180,7 @@ export function UserSteamInput() {
           <div style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: 0, flex: 1 }}>
             <span
               style={{
-                fontSize: "13px",
+                fontSize: "var(--type-control)",
                 fontWeight: 700,
                 color: "#ffffff",
                 whiteSpace: "nowrap",
@@ -193,8 +193,7 @@ export function UserSteamInput() {
             </span>
             <span
               style={{
-                fontSize: "10.5px",
-                fontFamily: "ui-monospace, monospace",
+                fontSize: "var(--type-caption)",
                 color: "var(--text-subtle)",
                 whiteSpace: "nowrap",
                 overflow: "hidden",
@@ -207,7 +206,7 @@ export function UserSteamInput() {
           </div>
 
           {/* Subtle indicator */}
-          <span style={{ fontSize: "11px", color: "var(--user-blue)", opacity: 0.8, flexShrink: 0 }}>
+          <span style={{ fontSize: "var(--type-small)", color: "var(--user-blue)", opacity: 0.8, flexShrink: 0 }}>
             ↗
           </span>
         </Link>
@@ -249,7 +248,7 @@ export function UserSteamInput() {
               color: "#ffffff",
               borderRadius: "var(--radius-sm)",
               padding: "8px 12px",
-              fontSize: "12px",
+              fontSize: "var(--type-body)",
               fontWeight: 700,
               textDecoration: "none",
               cursor: "pointer",
@@ -284,8 +283,7 @@ export function UserSteamInput() {
               background: "transparent",
               border: "none",
               color: "var(--text-subtle)",
-              fontSize: "10px",
-              fontFamily: "monospace",
+              fontSize: "var(--type-caption)",
               cursor: "pointer",
               textAlign: "center",
               padding: "2px",

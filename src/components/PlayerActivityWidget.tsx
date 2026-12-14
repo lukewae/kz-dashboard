@@ -174,7 +174,7 @@ export function PlayerActivityWidget({
     <div
       style={{
         display: "grid",
-        gridTemplateColumns: "1fr 1fr",
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
         gap: "14px",
         height: "100%",
         alignItems: "stretch",
@@ -197,14 +197,14 @@ export function PlayerActivityWidget({
         {/* Header Row: Title + Streak on Left, Month Navigation on Right */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", minHeight: "24px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-            <h3 style={{ fontSize: "13.5px", fontWeight: 800, margin: 0, color: "#ffffff", letterSpacing: "0.02em" }}>
+            <h2 className="module-title">
               Activity Calendar
-            </h3>
+            </h2>
             {userSteamId && activeStreak > 0 && (
               <span
                 className="tag-badge"
                 style={{
-                  fontSize: "8.5px",
+                  fontSize: "var(--type-caption)",
                   fontWeight: 800,
                   color: "rgb(251, 146, 60)",
                   borderColor: "rgba(251, 146, 60, 0.4)",
@@ -233,12 +233,12 @@ export function PlayerActivityWidget({
               type="button"
               onClick={() => setCurrentMonthOffset((prev) => prev - 1)}
               className="btn-minimal"
-              style={{ padding: "0px 4px", fontSize: "10px", fontWeight: 700 }}
+              style={{ padding: "0px 4px", fontSize: "var(--type-caption)", fontWeight: 700 }}
               title="Previous Month"
             >
               ‹
             </button>
-            <span style={{ fontSize: "10.5px", fontWeight: 700, color: "#ffffff", fontFamily: "monospace", padding: "0 2px" }}>
+            <span style={{ fontSize: "var(--type-caption)", fontWeight: 700, color: "#ffffff", padding: "0 2px" }}>
               {monthLabel}
             </span>
             <button
@@ -248,7 +248,7 @@ export function PlayerActivityWidget({
               className="btn-minimal"
               style={{
                 padding: "0px 4px",
-                fontSize: "10px",
+                fontSize: "var(--type-caption)",
                 fontWeight: 700,
                 opacity: currentMonthOffset >= 0 ? 0.3 : 1,
                 cursor: currentMonthOffset >= 0 ? "not-allowed" : "pointer",
@@ -263,7 +263,7 @@ export function PlayerActivityWidget({
         {/* 7-Column Day of Week Header */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: "4px", textAlign: "center" }}>
           {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
-            <span key={i} style={{ fontSize: "9px", color: "var(--text-subtle)", fontFamily: "monospace", fontWeight: 700 }}>
+            <span key={i} style={{ fontSize: "var(--type-caption)", color: "var(--text-subtle)", fontWeight: 700 }}>
               {d}
             </span>
           ))}
@@ -307,11 +307,9 @@ export function PlayerActivityWidget({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  fontSize: "9.5px",
-                  fontFamily: "ui-monospace, monospace",
+                  fontSize: "var(--type-caption)",
                   fontWeight: hasRuns ? 800 : 500,
                   color: hasRuns ? "#ffffff" : "var(--text-subtle)",
-                  opacity: hasRuns ? 1 : 0.55,
                   cursor: "pointer",
                   transition: "transform 0.1s ease, border-color 0.1s ease",
                   boxShadow: cell.intensity > 2 ? "0 0 8px rgba(95, 153, 217, 0.4)" : "none",
@@ -325,7 +323,7 @@ export function PlayerActivityWidget({
         </div>
 
         {/* Calendar Caption & Stats */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "10.5px", color: "var(--text-subtle)", fontFamily: "monospace", minHeight: "16px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "var(--type-caption)", color: "var(--text-subtle)", minHeight: "16px" }}>
           <span>
             {hoveredDay ? (
               <strong style={{ color: "#ffffff" }}>
@@ -347,9 +345,8 @@ export function PlayerActivityWidget({
                 border: "none",
                 color: "var(--user-blue)",
                 cursor: "pointer",
-                fontSize: "10px",
+                fontSize: "var(--type-caption)",
                 padding: 0,
-                fontFamily: "monospace",
               }}
             >
               Today ↺
@@ -374,14 +371,14 @@ export function PlayerActivityWidget({
       >
         {/* Header Row: Matched Height */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", minHeight: "24px" }}>
-          <span style={{ fontSize: "11px", fontWeight: 800, color: "var(--text-subtle)", textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "monospace" }}>
+          <span style={{ fontSize: "var(--type-small)", fontWeight: 800, color: "var(--text-subtle)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
             Top Runs (Last 30 Days)
           </span>
           {userSteamId && (
             <Link
               href={`/profile/${encodeURIComponent(userSteamId)}?mode=${mode}`}
               prefetch={false}
-              style={{ fontSize: "10.5px", color: "var(--user-blue)", textDecoration: "none", fontFamily: "monospace" }}
+              style={{ fontSize: "var(--type-caption)", color: "var(--user-blue)", textDecoration: "none" }}
               className="hover-underline"
             >
               All Records →
@@ -452,12 +449,12 @@ export function PlayerActivityWidget({
                   <div style={{ display: "flex", flexDirection: "column", gap: "1px", minWidth: 0, flex: 1 }}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "4px", minWidth: 0 }}>
-                        <span style={{ color: "#ffffff", fontWeight: 700, fontSize: "11.5px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        <span style={{ color: "#ffffff", fontWeight: 700, fontSize: "var(--type-small)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                           {mapName}
                         </span>
                         <span
                           className={isPro ? "run-type-pro" : "run-type-tp"}
-                          style={{ fontSize: "7px", padding: "0 3px", fontWeight: 800 }}
+                          style={{ fontSize: "var(--type-caption)", padding: "0 3px", fontWeight: 800 }}
                         >
                           {isPro ? "PRO" : "TP"}
                         </span>
@@ -468,8 +465,7 @@ export function PlayerActivityWidget({
                         {rank != null && (
                           <span
                             style={{
-                              fontSize: "10px",
-                              fontFamily: "ui-monospace, monospace",
+                              fontSize: "var(--type-caption)",
                               fontWeight: 800,
                               color: rankColor,
                             }}
@@ -477,17 +473,17 @@ export function PlayerActivityWidget({
                             {rankLabel}
                           </span>
                         )}
-                        <span style={{ fontSize: "9px", color: "var(--text-subtle)", fontFamily: "monospace" }}>
+                        <span style={{ fontSize: "var(--type-caption)", color: "var(--text-subtle)" }}>
                           - {relTime}
                         </span>
                       </div>
                     </div>
 
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "9.5px" }}>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "var(--type-caption)" }}>
                       <span style={{ color: "var(--text-subtle)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                         {courseName} · {formatTime(r.time)}
                       </span>
-                      <span style={{ color: "rgb(251, 191, 36)", fontWeight: 700, fontFamily: "monospace" }}>
+                      <span style={{ color: "rgb(251, 191, 36)", fontWeight: 700 }}>
                         {points} pts
                       </span>
                     </div>
@@ -502,7 +498,7 @@ export function PlayerActivityWidget({
               padding: "16px 12px",
               textAlign: "center",
               color: "var(--text-subtle)",
-              fontSize: "11.5px",
+              fontSize: "var(--type-small)",
               background: "var(--panel)",
               borderRadius: "6px",
               border: "1px solid var(--border)",

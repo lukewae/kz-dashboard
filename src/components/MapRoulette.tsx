@@ -176,6 +176,21 @@ export function MapRoulette({
     window.addEventListener("pointerup", onPointerUp);
   };
 
+  function adjustTier(event: React.KeyboardEvent, minimum: boolean) {
+    const value = minimum ? minTier : maxTier;
+    const low = minimum ? 1 : minTier;
+    const high = minimum ? maxTier : 8;
+    const keys: Record<string, number> = {
+      ArrowLeft: value - 1, ArrowDown: value - 1,
+      ArrowRight: value + 1, ArrowUp: value + 1,
+      Home: low, End: high,
+    };
+    if (!Object.hasOwn(keys, event.key)) return;
+    event.preventDefault();
+    const setTier = minimum ? setMinTier : setMaxTier;
+    setTier(Math.max(low, Math.min(high, keys[event.key])));
+  }
+
   const handleTrackClick = (e: React.MouseEvent) => {
     if (isRolling) return;
     const clicked = getLevelFromPointer(e.clientX);
@@ -214,6 +229,7 @@ export function MapRoulette({
   return (
     <div
       style={{
+        containerType: "inline-size",
         background: "var(--surface)",
         border: "1px solid var(--border)",
         borderRadius: "var(--radius-md)",
@@ -237,22 +253,10 @@ export function MapRoulette({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <h3 style={{ fontSize: "13.5px", fontWeight: 800, margin: 0, color: "#ffffff", letterSpacing: "0.02em" }}>
+          <h2 className="module-title">
             Map Roulette
-          </h3>
-          <span
-            className="tag-badge"
-            style={{
-              fontSize: "8.5px",
-              fontWeight: 800,
-              color: "var(--text-subtle)",
-              borderColor: "var(--border)",
-              background: "rgba(255, 255, 255, 0.04)",
-              padding: "1px 6px",
-            }}
-          >
-            PRACTICE PICKER
-          </span>
+          </h2>
+
         </div>
 
         {/* Filter Controls Stack */}
@@ -261,25 +265,27 @@ export function MapRoulette({
           <div className="pill-group" style={{ margin: 0 }}>
             <button
               type="button"
+              aria-pressed={runType === "tp"}
               className={`pill-btn ${runType === "tp" ? "active" : ""}`}
               onClick={() => setRunType("tp")}
               disabled={isRolling}
               style={{
-                fontSize: "10.5px",
+                fontSize: "var(--type-caption)",
                 padding: "2.5px 9px",
                 color: runType === "tp" ? "#ffffff" : undefined,
-                background: runType === "tp" ? "rgb(208, 135, 0)" : undefined,
+                background: runType === "tp" ? "rgb(145, 85, 0)" : undefined,
               }}
             >
               TP
             </button>
             <button
               type="button"
+              aria-pressed={runType === "pro"}
               className={`pill-btn ${runType === "pro" ? "active" : ""}`}
               onClick={() => setRunType("pro")}
               disabled={isRolling}
               style={{
-                fontSize: "10.5px",
+                fontSize: "var(--type-caption)",
                 padding: "2.5px 9px",
                 color: runType === "pro" ? "#ffffff" : undefined,
                 background: runType === "pro" ? "rgb(21, 93, 252)" : undefined,
@@ -294,20 +300,22 @@ export function MapRoulette({
             {userSteamId && (
               <button
                 type="button"
+                aria-pressed={poolType === "incomplete"}
                 className={`pill-btn ${poolType === "incomplete" ? "active" : ""}`}
                 onClick={() => setPoolType("incomplete")}
                 disabled={isRolling}
-                style={{ fontSize: "10.5px", padding: "2.5px 9px" }}
+                style={{ fontSize: "var(--type-caption)", padding: "2.5px 9px" }}
               >
                 Incomplete ({incompleteCoursesForRunType.length})
               </button>
             )}
             <button
               type="button"
+              aria-pressed={poolType === "all"}
               className={`pill-btn ${poolType === "all" ? "active" : ""}`}
               onClick={() => setPoolType("all")}
               disabled={isRolling}
-              style={{ fontSize: "10.5px", padding: "2.5px 9px" }}
+              style={{ fontSize: "var(--type-caption)", padding: "2.5px 9px" }}
             >
               All ({allRankedCourses.length})
             </button>
@@ -318,7 +326,7 @@ export function MapRoulette({
       {/* 2. Accurate 1-8 Tier Range Bar */}
       <div style={{ display: "flex", flexDirection: "column", gap: "6px", width: "100%" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontSize: "10.5px", color: "var(--text-subtle)", fontFamily: "monospace", textTransform: "uppercase" }}>
+          <span style={{ fontSize: "var(--type-caption)", color: "var(--text-subtle)", textTransform: "uppercase" }}>
             Tier Range: <strong style={{ color: "#ffffff" }}>T{minTier} — T{maxTier}</strong> {minTier === 1 && maxTier === 8 && "(All Tiers)"}
           </span>
           {/* Quick Range Reset */}
@@ -330,8 +338,7 @@ export function MapRoulette({
                 setMaxTier(8);
               }}
               style={{
-                fontSize: "10px",
-                fontFamily: "monospace",
+                fontSize: "var(--type-caption)",
                 color: "var(--user-blue)",
                 background: "transparent",
                 border: "none",
@@ -392,6 +399,9 @@ export function MapRoulette({
 
             {/* Min Thumb */}
             <div
+              role="slider" tabIndex={0} aria-label="Minimum tier"
+              aria-valuemin={1} aria-valuemax={maxTier} aria-valuenow={minTier}
+              onKeyDown={event => adjustTier(event, true)}
               onPointerDown={(e) => handlePointerDownThumb(e, true)}
               style={{
                 position: "absolute",
@@ -412,6 +422,9 @@ export function MapRoulette({
 
             {/* Max Thumb */}
             <div
+              role="slider" tabIndex={0} aria-label="Maximum tier"
+              aria-valuemin={minTier} aria-valuemax={8} aria-valuenow={maxTier}
+              onKeyDown={event => adjustTier(event, false)}
               onPointerDown={(e) => handlePointerDownThumb(e, false)}
               style={{
                 position: "absolute",
@@ -453,9 +466,8 @@ export function MapRoulette({
                     left: `${percent}%`,
                     transform: "translateX(-50%)",
                     color: inRange ? "#ffffff" : "var(--text-subtle)",
-                    opacity: inRange ? 1 : 0.4,
-                    fontSize: "10.5px",
-                    fontFamily: "ui-monospace, monospace",
+                    whiteSpace: "nowrap",
+                    fontSize: "var(--type-caption)",
                     fontWeight: 800,
                     cursor: "pointer",
                     userSelect: "none",
@@ -471,8 +483,7 @@ export function MapRoulette({
         </div>
       </div>
 
-      {/* 3. Scaled-Up Output Card (Fills container cleanly with zero dead space) */}
-      <div
+      <div className="roulette-result"
         style={{
           display: "flex",
           alignItems: "center",
@@ -489,8 +500,8 @@ export function MapRoulette({
         <div
           style={{
             position: "relative",
-            width: "280px",
-            height: "158px",
+            width: "min(100%, 280px)",
+            aspectRatio: "16 / 9",
             borderRadius: "10px",
             overflow: "hidden",
             border: "1px solid var(--border)",
@@ -511,8 +522,8 @@ export function MapRoulette({
                 transition: "transform 0.15s ease, filter 0.15s ease",
               }}
               onError={(e) => {
-                if (selectedCandidate) {
-                  (e.currentTarget as HTMLImageElement).src = getMapImageUrl(selectedCandidate.mapName);
+                if (selectedCandidate && e.currentTarget.src !== getMapImageUrl(selectedCandidate.mapName)) {
+                  e.currentTarget.src = getMapImageUrl(selectedCandidate.mapName);
                 }
               }}
             />
@@ -534,7 +545,7 @@ export function MapRoulette({
             >
               <span
                 className={runType === "pro" ? "run-type-pro" : "run-type-tp"}
-                style={{ fontSize: "11px", padding: "3px 9px", fontWeight: 800 }}
+                style={{ fontSize: "var(--type-small)", padding: "3px 9px", fontWeight: 800 }}
               >
                 {runType.toUpperCase()}
               </span>
@@ -543,10 +554,10 @@ export function MapRoulette({
                 <span
                   className="tag-badge"
                   style={{
-                    fontSize: "11px",
+                    fontSize: "var(--type-small)",
                     fontWeight: 800,
                     color: "#ffffff",
-                    backgroundColor: currentTierInfo.color,
+                    backgroundColor: "#101923",
                     borderColor: currentTierInfo.color,
                     padding: "3px 9px",
                   }}
@@ -579,18 +590,18 @@ export function MapRoulette({
               <span style={{ fontSize: "14.5px", color: "var(--text-subtle)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                 Course: <strong style={{ color: "#ffffff", fontWeight: 600 }}>{selectedCandidate.courseName}</strong>
               </span>
-              <span style={{ fontSize: "12.5px", color: "var(--text-subtle)", fontFamily: "monospace" }}>
-                {eligibleCandidates.length} eligible maps ({runType.toUpperCase()})
+              <span style={{ fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>
+                {eligibleCandidates.length} eligible courses ({runType.toUpperCase()})
               </span>
             </div>
           ) : (
-            <div style={{ color: "var(--text-subtle)", fontSize: "13px" }}>
+            <div style={{ color: "var(--text-subtle)", fontSize: "var(--type-control)" }}>
               No maps match your selected tier range (T{minTier} - T{maxTier}).
             </div>
           )}
 
           {/* Scaled Action Buttons (Fit side-by-side in a single clean row) */}
-          <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "nowrap", marginTop: "4px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", marginTop: "4px" }}>
             <button
               type="button"
               onClick={handleRoll}
@@ -598,12 +609,12 @@ export function MapRoulette({
               className="btn-minimal"
               style={{
                 background: isRolling ? "rgba(95, 153, 217, 0.4)" : "var(--user-blue)",
-                color: "#ffffff",
+                color: "#0b1828",
                 borderColor: "var(--user-blue)",
                 fontWeight: 800,
                 padding: "6.5px 13px",
                 borderRadius: "5px",
-                fontSize: "11.5px",
+                fontSize: "var(--type-small)",
                 whiteSpace: "nowrap",
                 cursor: isRolling || eligibleCandidates.length === 0 ? "not-allowed" : "pointer",
                 boxShadow: "0 2px 8px rgba(95, 153, 217, 0.3)",
@@ -626,7 +637,7 @@ export function MapRoulette({
                   fontWeight: 600,
                   padding: "6.5px 10px",
                   borderRadius: "5px",
-                  fontSize: "11.5px",
+                  fontSize: "var(--type-small)",
                   whiteSpace: "nowrap",
                 }}
               >
@@ -646,7 +657,7 @@ export function MapRoulette({
                   fontWeight: 600,
                   padding: "6.5px 10px",
                   borderRadius: "5px",
-                  fontSize: "11.5px",
+                  fontSize: "var(--type-small)",
                   whiteSpace: "nowrap",
                 }}
               >

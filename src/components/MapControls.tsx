@@ -96,8 +96,7 @@ export function MapControls({
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <span
             style={{
-              fontSize: "11px",
-              fontFamily: "ui-monospace, monospace",
+              fontSize: "var(--type-small)",
               textTransform: "uppercase",
               color: "var(--text-subtle)",
               letterSpacing: "0.06em",
@@ -127,7 +126,7 @@ export function MapControls({
                   gap: "7px",
                   padding: "6px 12px",
                   borderRadius: "var(--radius-sm)",
-                  fontSize: "12px",
+                  fontSize: "var(--type-body)",
                   fontWeight: isActive ? 700 : 500,
                   background: isActive
                     ? "rgba(95, 153, 217, 0.18)"
@@ -149,7 +148,7 @@ export function MapControls({
                     width: "15px",
                     height: "15px",
                     borderRadius: "50%",
-                    fontSize: "9.5px",
+                    fontSize: "var(--type-caption)",
                     fontWeight: 900,
                     background: isRanked ? "rgba(74, 222, 128, 0.15)" : "rgba(248, 113, 113, 0.15)",
                     color: isRanked ? "rgb(74, 222, 128)" : "rgb(248, 113, 113)",
@@ -166,10 +165,10 @@ export function MapControls({
                   <span
                     className="tag-badge"
                     style={{
-                      fontSize: "9.5px",
+                      fontSize: "var(--type-caption)",
                       fontWeight: 800,
                       color: "#ffffff",
-                      backgroundColor: tierInfo.color,
+                      backgroundColor: `color-mix(in srgb, ${tierInfo.color} 40%, var(--bg))`,
                       borderColor: tierInfo.color,
                       padding: "1px 5px",
                       borderRadius: "3px",
@@ -198,7 +197,7 @@ export function MapControls({
               marginTop: "4px",
               paddingTop: "8px",
               borderTop: "1px solid rgba(255, 255, 255, 0.05)",
-              fontSize: "11.5px",
+              fontSize: "var(--type-small)",
               color: "var(--text-subtle)",
             }}
           >

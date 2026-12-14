@@ -486,8 +486,7 @@ export function ProfileBrowser({
                   border: "1px solid var(--border)",
                   borderRadius: "var(--radius-sm)",
                   padding: "4px 10px",
-                  fontSize: "11px",
-                  fontFamily: "ui-monospace, monospace",
+                  fontSize: "var(--type-small)",
                   fontWeight: 600,
                   color: "#ffffff",
                 }}
@@ -503,7 +502,7 @@ export function ProfileBrowser({
           {/* Always Visible Tier Completion Bars Section */}
           <div className="tier-completion-section">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
-                <span style={{ fontSize: "11px", fontFamily: "ui-monospace, monospace", textTransform: "uppercase", color: "var(--text-subtle)", letterSpacing: "0.06em", fontWeight: 700 }}>
+                <span style={{ fontSize: "var(--type-small)", textTransform: "uppercase", color: "var(--text-subtle)", letterSpacing: "0.06em", fontWeight: 700 }}>
                   Completion per tier {rankedOnly ? "(Ranked)" : "(All)"}
                 </span>
                 {selectedTier !== null && (
@@ -511,7 +510,7 @@ export function ProfileBrowser({
                     type="button"
                     onClick={() => setSelectedTier(null)}
                     className="btn-minimal"
-                    style={{ padding: "1px 6px", fontSize: "10px" }}
+                    style={{ padding: "1px 6px", fontSize: "var(--type-caption)" }}
                   >
                     Show All
                   </button>
@@ -588,10 +587,10 @@ export function ProfileBrowser({
             <span
               className="tag-badge"
               style={{
-                fontSize: "10px",
+                fontSize: "var(--type-caption)",
                 fontWeight: 800,
                 color: "#ffffff",
-                backgroundColor: rankInfo.color,
+                backgroundColor: `color-mix(in srgb, ${rankInfo.color} 40%, var(--bg))`,
                 borderColor: rankInfo.color,
                 padding: "2px 7px",
                 marginTop: "2px",
@@ -605,7 +604,7 @@ export function ProfileBrowser({
           <div className="stat-card">
             <span className="stat-label">Completed Runs</span>
             <span className="stat-value">{filteredRecords.length}</span>
-            <span style={{ fontSize: "11px", color: "var(--text-subtle)", fontFamily: "monospace" }}>
+            <span style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)" }}>
               {mode === "classic" ? "CKZ Tracks" : "VNL Tracks"}
             </span>
           </div>
@@ -616,7 +615,7 @@ export function ProfileBrowser({
             <span className="stat-value" style={{ color: rankStats.overallRank ? rankInfo.color : "var(--text-subtle)" }}>
               {ranksLoading ? "…" : rankStats.overallRank ? `#${rankStats.overallRank}` : "—"}
             </span>
-            <span style={{ fontSize: "11px", color: "var(--text-subtle)", fontFamily: "monospace" }}>
+            <span style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)" }}>
               Global Leaderboard
             </span>
           </div>
@@ -627,7 +626,7 @@ export function ProfileBrowser({
             <span className="stat-value" style={{ color: rankStats.wrLeaderboardRank ? "rgb(250, 204, 21)" : "var(--text-subtle)" }}>
               {ranksLoading ? "…" : rankStats.wrLeaderboardRank ? `#${rankStats.wrLeaderboardRank}` : "—"}
             </span>
-            <span style={{ fontSize: "11px", color: "var(--text-subtle)", fontFamily: "monospace" }}>
+            <span style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)" }}>
               {stats.wrCount > 0 ? `${stats.wrCount} World Records` : "No World Records"}
             </span>
           </div>
@@ -635,7 +634,7 @@ export function ProfileBrowser({
       </div>
 
       {/* 4. Unified Table Card with Embedded Search & Controls Toolbar */}
-      <div className="table-container">
+      <div className="table-container" tabIndex={0}>
         {/* Table Toolbar Header */}
         <div
           style={{
@@ -656,7 +655,7 @@ export function ProfileBrowser({
                 type="button"
                 className={`pill-btn ${viewMode === "completed" ? "active" : ""}`}
                 onClick={() => setViewMode("completed")}
-                style={{ fontSize: "11px", padding: "4px 10px" }}
+                style={{ fontSize: "var(--type-small)", padding: "4px 10px" }}
               >
                 COMPLETED ({records.length})
               </button>
@@ -665,7 +664,7 @@ export function ProfileBrowser({
                 className={`pill-btn ${viewMode === "incomplete" ? "active" : ""}`}
                 onClick={() => setViewMode("incomplete")}
                 style={{
-                  fontSize: "11px",
+                  fontSize: "var(--type-small)",
                   padding: "4px 10px",
                   color: viewMode === "incomplete" ? "#ffffff" : "rgb(251, 146, 60)",
                   background: viewMode === "incomplete" ? "rgb(251, 146, 60)" : undefined,
@@ -685,7 +684,7 @@ export function ProfileBrowser({
                     borderColor: TIERS_LIST[selectedTier - 1]?.color,
                     color: "#ffffff",
                     padding: "2px 7px",
-                    fontSize: "10px",
+                    fontSize: "var(--type-caption)",
                     fontWeight: 800,
                   }}
                 >
@@ -698,7 +697,7 @@ export function ProfileBrowser({
                     background: "transparent",
                     border: "none",
                     color: "var(--text-subtle)",
-                    fontSize: "11px",
+                    fontSize: "var(--type-small)",
                     cursor: "pointer",
                     textDecoration: "underline",
                   }}
@@ -708,7 +707,7 @@ export function ProfileBrowser({
               </div>
             )}
 
-            <span style={{ fontSize: "11px", fontFamily: "monospace", color: "var(--text-subtle)" }}>
+            <span style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)" }}>
               {viewMode === "completed"
                 ? `${filteredRecords.length} RUNS`
                 : `${filteredIncomplete.length} MISSING`}
@@ -726,7 +725,7 @@ export function ProfileBrowser({
                 className="sidebar-user-input"
                 style={{
                   padding: "7px 12px",
-                  fontSize: "12px",
+                  fontSize: "var(--type-body)",
                   width: "100%",
                   borderRadius: "var(--radius-sm)",
                   background: "rgba(255, 255, 255, 0.04)",
@@ -745,7 +744,7 @@ export function ProfileBrowser({
                     border: "none",
                     color: "var(--text-subtle)",
                     cursor: "pointer",
-                    fontSize: "11px",
+                    fontSize: "var(--type-small)",
                     fontWeight: 700,
                   }}
                 >
@@ -836,7 +835,7 @@ export function ProfileBrowser({
                   <tr key={r.id}>
                     <td
                       className="mono"
-                      style={{ fontSize: "12px", color: "var(--text-subtle)", whiteSpace: "nowrap" }}
+                      style={{ fontSize: "var(--type-body)", color: "var(--text-subtle)", whiteSpace: "nowrap" }}
                       title={formatFullTimestamp(recordDate)}
                       suppressHydrationWarning
                     >
@@ -873,10 +872,10 @@ export function ProfileBrowser({
                         className="tag-badge"
                         style={{
                           padding: "2px 7px",
-                          fontSize: "10px",
+                          fontSize: "var(--type-caption)",
                           fontWeight: 800,
                           color: "#ffffff",
-                          backgroundColor: tierInfo.color,
+                          backgroundColor: `color-mix(in srgb, ${tierInfo.color} 40%, var(--bg))`,
                           borderColor: tierInfo.color,
                         }}
                       >
@@ -892,7 +891,7 @@ export function ProfileBrowser({
                         : "—"}
                     </td>
                     <td className="mono" style={{ color: "var(--text-subtle)" }}>{r.teleports ?? 0}</td>
-                    <td style={{ maxWidth: "220px", overflow: "hidden", textOverflow: "ellipsis", color: "var(--text-subtle)", fontSize: "12px" }}>
+                    <td style={{ maxWidth: "220px", overflow: "hidden", textOverflow: "ellipsis", color: "var(--text-subtle)", fontSize: "var(--type-body)" }}>
                       {r.server?.name ?? "—"}
                     </td>
                     <td style={{ textAlign: "center", width: "65px", paddingRight: "20px" }}>
@@ -919,7 +918,7 @@ export function ProfileBrowser({
                           </svg>
                         </a>
                       ) : (
-                        <span style={{ color: "var(--text-subtle)", fontSize: "12px" }}>—</span>
+                        <span style={{ color: "var(--text-subtle)", fontSize: "var(--type-body)" }}>—</span>
                       )}
                     </td>
                   </tr>
@@ -965,7 +964,7 @@ export function ProfileBrowser({
                           borderColor: "rgb(205, 45, 45)",
                           backgroundColor: "rgb(205, 45, 45)",
                           fontWeight: 800,
-                          fontSize: "10px",
+                          fontSize: "var(--type-caption)",
                           padding: "2px 7px",
                         }}
                       >
@@ -987,10 +986,10 @@ export function ProfileBrowser({
                         className="tag-badge"
                         style={{
                           padding: "2px 7px",
-                          fontSize: "10px",
+                          fontSize: "var(--type-caption)",
                           fontWeight: 800,
                           color: "#ffffff",
-                          backgroundColor: tierInfo.color,
+                          backgroundColor: `color-mix(in srgb, ${tierInfo.color} 40%, var(--bg))`,
                           borderColor: tierInfo.color,
                         }}
                       >
@@ -1002,7 +1001,7 @@ export function ProfileBrowser({
                         href={`/maps/${encodeURIComponent(item.mapName)}?course=${encodeURIComponent(item.courseName)}&mode=${mode}&leaderboard=${leaderboard}`}
                         prefetch={false}
                         className="btn-minimal"
-                        style={{ padding: "3px 8px", fontSize: "11px", display: "inline-block" }}
+                        style={{ padding: "3px 8px", fontSize: "var(--type-small)", display: "inline-block" }}
                       >
                         View Map Leaderboard ↗
                       </Link>

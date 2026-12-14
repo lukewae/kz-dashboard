@@ -64,7 +64,7 @@ export function MapArtwork({
           <div style={{ fontSize: "18px", fontWeight: 800, color: "#fff", textTransform: "uppercase", marginBottom: "4px" }}>
             {mapName}
           </div>
-          <div style={{ fontSize: "12px", fontFamily: "ui-monospace, monospace", color: "var(--text-subtle)" }}>
+          <div style={{ fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>
             COURSE // {courseName ?? `STAGE ${courseIndex}`}
           </div>
         </div>

@@ -30,7 +30,7 @@ function PaginationControls({
       <button type="button" className="btn-minimal" onClick={onPrevious} disabled={loading || offset === 0} aria-label="Previous page">
         ←
       </button>
-      <span className="mono" style={{ fontSize: "11px", color: "var(--text-subtle)" }}>
+      <span className="mono" style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)" }}>
         {loading ? "Loading…" : `Page ${currentPage} of ${totalPages}`}
       </span>
       <button type="button" className="btn-minimal" onClick={onNext} disabled={loading || offset + PAGE_SIZE >= total} aria-label="Next page">
@@ -241,7 +241,7 @@ export function LeaderboardsBrowser({
               className="sidebar-user-input"
               style={{
                 padding: "8px 12px",
-                fontSize: "12px",
+                fontSize: "var(--type-body)",
                 width: "100%",
                 borderRadius: "var(--radius-sm)",
               }}
@@ -259,7 +259,7 @@ export function LeaderboardsBrowser({
                   border: "none",
                   color: "var(--text-subtle)",
                   cursor: "pointer",
-                  fontSize: "12px",
+                  fontSize: "var(--type-body)",
                   fontWeight: 700,
                 }}
               >
@@ -304,7 +304,7 @@ export function LeaderboardsBrowser({
               <h2 style={{ fontSize: "15px", fontWeight: 700, margin: 0, letterSpacing: "0.02em" }}>
                 Global Rating Leaderboard
               </h2>
-              <span style={{ fontSize: "11px", color: "var(--text-subtle)", fontFamily: "monospace" }}>
+              <span style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)" }}>
                 Ranked by {mode === "classic" ? "CKZ Points" : "VNL Points"}
               </span>
             </div>
@@ -314,7 +314,7 @@ export function LeaderboardsBrowser({
                 color: "var(--text-secondary)",
                 borderColor: "var(--border)",
                 background: "rgba(255, 255, 255, 0.04)",
-                fontSize: "11px",
+                fontSize: "var(--type-small)",
                 padding: "2px 8px",
               }}
             >
@@ -322,7 +322,7 @@ export function LeaderboardsBrowser({
             </span>
           </div>
 
-          <div className="table-container" style={{ border: "none", borderRadius: 0, boxShadow: "none" }}>
+          <div className="table-container" tabIndex={0} style={{ border: "none", borderRadius: 0, boxShadow: "none" }}>
             <table className="records-table">
               <thead>
                 <tr>
@@ -389,7 +389,7 @@ export function LeaderboardsBrowser({
                                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
                               />
                             ) : (
-                              <span style={{ fontSize: "11px", fontFamily: "monospace", color: "var(--text-subtle)", fontWeight: 700 }}>
+                              <span style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)", fontWeight: 700 }}>
                                 {displayName.slice(0, 1).toUpperCase()}
                               </span>
                             )}
@@ -403,7 +403,7 @@ export function LeaderboardsBrowser({
                         style={{
                           textAlign: "right",
                           fontWeight: 700,
-                          color: rankInfo.color,
+                          color: `color-mix(in srgb, ${rankInfo.color} 52%, white)`,
                         }}
                       >
                         {rating != null
@@ -415,10 +415,10 @@ export function LeaderboardsBrowser({
                           className="tag-badge"
                           style={{
                             padding: "2px 7px",
-                            fontSize: "10px",
+                            fontSize: "var(--type-caption)",
                             fontWeight: 800,
                             color: "#ffffff",
-                            backgroundColor: rankInfo.color,
+                            backgroundColor: `color-mix(in srgb, ${rankInfo.color} 40%, var(--bg))`,
                             borderColor: rankInfo.color,
                           }}
                         >
@@ -470,7 +470,7 @@ export function LeaderboardsBrowser({
               <h2 style={{ fontSize: "15px", fontWeight: 700, margin: 0, letterSpacing: "0.02em" }}>
                 World Records Leaderboard
               </h2>
-              <span style={{ fontSize: "11px", color: "var(--text-subtle)", fontFamily: "monospace" }}>
+              <span style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)" }}>
                 Most #1 Times Held
               </span>
             </div>
@@ -480,7 +480,7 @@ export function LeaderboardsBrowser({
                 color: "rgb(255, 215, 0)",
                 borderColor: "rgba(255, 215, 0, 0.4)",
                 background: "rgba(255, 215, 0, 0.08)",
-                fontSize: "11px",
+                fontSize: "var(--type-small)",
                 padding: "2px 8px",
               }}
             >
@@ -488,7 +488,7 @@ export function LeaderboardsBrowser({
             </span>
           </div>
 
-          <div className="table-container" style={{ border: "none", borderRadius: 0, boxShadow: "none" }}>
+          <div className="table-container" tabIndex={0} style={{ border: "none", borderRadius: 0, boxShadow: "none" }}>
             <table className="records-table">
               <thead>
                 <tr>
@@ -553,7 +553,7 @@ export function LeaderboardsBrowser({
                                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
                               />
                             ) : (
-                              <span style={{ fontSize: "11px", fontFamily: "monospace", color: "var(--text-subtle)", fontWeight: 700 }}>
+                              <span style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)", fontWeight: 700 }}>
                                 {displayName.slice(0, 1).toUpperCase()}
                               </span>
                             )}
@@ -570,9 +570,8 @@ export function LeaderboardsBrowser({
                             borderColor: "rgba(255, 215, 0, 0.5)",
                             background: "rgba(255, 215, 0, 0.12)",
                             fontWeight: 700,
-                            fontSize: "11px",
+                            fontSize: "var(--type-small)",
                             padding: "2px 8px",
-                            fontFamily: "ui-monospace, monospace",
                           }}
                         >
                           ★ {player.count} {player.count === 1 ? "WR" : "WRs"}
@@ -583,7 +582,7 @@ export function LeaderboardsBrowser({
                           href={`/profile/${cleanWrId}?mode=${mode}`}
                           prefetch={false}
                           className="btn-minimal"
-                          style={{ padding: "2px 8px", fontSize: "11px", display: "inline-block" }}
+                          style={{ padding: "2px 8px", fontSize: "var(--type-small)", display: "inline-block" }}
                         >
                           Profile ↗
                         </Link>

@@ -174,6 +174,10 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
         return false;
       })
       .sort((a, b) => {
+        if (sortBy === "newest") {
+          const approved = (map: KzMap) => Date.parse(map.approved_at ?? "") || 0;
+          return approved(b.map) - approved(a.map) || b.map.id - a.map.id;
+        }
         if (sortBy === "name-asc") {
           return a.map.name.localeCompare(b.map.name);
         }
@@ -233,11 +237,11 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
           }}
         >
           {/* Search Box */}
-          <div style={{ flex: 1, minWidth: "240px" }}>
-            <input
+          <div style={{ flex: 1, minWidth: "min(100%, 240px)" }}>
+            <input aria-label="Search maps, courses or mappers"
               type="text"
               className="sidebar-user-input"
-              style={{ width: "100%", padding: "8px 14px", fontSize: "12px" }}
+              style={{ width: "100%", padding: "8px 14px", fontSize: "var(--type-body)" }}
               placeholder="Search by map name, course track, or mapper..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -250,6 +254,7 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
               <span className="pill-label">Mode:</span>
               <button
                 type="button"
+                aria-pressed={mode === "classic"}
                 className={`pill-btn ${mode === "classic" ? "active" : ""}`}
                 onClick={() => setMode("classic")}
               >
@@ -257,6 +262,7 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
               </button>
               <button
                 type="button"
+                aria-pressed={mode === "vanilla"}
                 className={`pill-btn ${mode === "vanilla" ? "active" : ""}`}
                 onClick={() => setMode("vanilla")}
               >
@@ -269,6 +275,7 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
               <span className="pill-label">Tier type:</span>
               <button
                 type="button"
+                aria-pressed={runType === "tp"}
                 className={`pill-btn ${runType === "tp" ? "active" : ""}`}
                 onClick={() => setRunType("tp")}
               >
@@ -276,6 +283,7 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
               </button>
               <button
                 type="button"
+                aria-pressed={runType === "pro"}
                 className={`pill-btn ${runType === "pro" ? "active" : ""}`}
                 onClick={() => setRunType("pro")}
               >
@@ -286,12 +294,13 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
             {/* Sort Selector */}
             <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
               <span className="pill-label">Sort:</span>
-              <select
+              <select aria-label="Sort maps"
                 className="select-control"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                style={{ padding: "6px 10px", fontSize: "12px" }}
+                style={{ padding: "6px 10px", fontSize: "var(--type-body)" }}
               >
+                <option value="newest">Newest first</option>
                 <option value="name-asc">Name (A → Z)</option>
                 <option value="name-desc">Name (Z → A)</option>
                 <option value="tier-asc">Tier (Lowest First)</option>
@@ -320,11 +329,12 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
           {/* ALL MAPS Button */}
           <button
             type="button"
+            aria-pressed={selectedTiers.size === 0}
             className={`pill-btn ${selectedTiers.size === 0 ? "active" : ""}`}
             onClick={selectAllTiers}
             style={{
               padding: "4px 10px",
-              fontSize: "11px",
+              fontSize: "var(--type-small)",
               fontWeight: 700,
             }}
           >
@@ -344,6 +354,7 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
                 key={t.level}
                 type="button"
                 onClick={() => !isDisabled && toggleTier(t.level)}
+                aria-pressed={isSelected}
                 disabled={isDisabled}
                 style={{
                   display: "inline-flex",
@@ -351,10 +362,10 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
                   gap: "6px",
                   padding: "4px 10px",
                   borderRadius: "var(--radius-sm)",
-                  fontSize: "11px",
+                  fontSize: "var(--type-small)",
                   fontWeight: 700,
                   border: `1px solid ${isSelected ? t.color : "var(--border)"}`,
-                  background: isSelected ? t.color : "rgba(255, 255, 255, 0.04)",
+                  background: isSelected ? "#284260" : "rgba(255, 255, 255, 0.04)",
                   color: isDisabled ? "var(--text-subtle)" : "#ffffff",
                   cursor: isDisabled ? "not-allowed" : "pointer",
                   opacity: isDisabled ? 0.35 : 1,
@@ -364,10 +375,9 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
                 <span>{t.short}</span>
                 <span
                   style={{
-                    fontSize: "9.5px",
+                    fontSize: "var(--type-caption)",
                     fontWeight: 800,
                     opacity: isSelected ? 1 : 0.75,
-                    fontFamily: "ui-monospace, monospace",
                   }}
                 >
                   ({count})
@@ -389,7 +399,7 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "6px",
-                fontSize: "11px",
+                fontSize: "var(--type-small)",
                 padding: "4px 10px",
                 fontWeight: 600,
                 background: includeUnranked ? "rgba(95, 153, 217, 0.2)" : "rgba(255, 255, 255, 0.04)",
@@ -409,7 +419,7 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
                 }}
               />
               <span>{includeUnranked ? "Unranked Visible" : "Include Unranked"}</span>
-              <span style={{ fontSize: "9.5px", opacity: 0.75, fontFamily: "ui-monospace, monospace" }}>
+              <span style={{ fontSize: "var(--type-caption)", opacity: 0.75 }}>
                 ({tierCourseCounts.unranked})
               </span>
             </button>
@@ -430,8 +440,7 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
                 background: "transparent",
                 border: "none",
                 color: "var(--user-blue)",
-                fontSize: "11px",
-                fontFamily: "monospace",
+                fontSize: "var(--type-small)",
                 cursor: "pointer",
                 padding: "4px 6px",
               }}
@@ -443,8 +452,8 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
       </div>
 
       {/* 2. Results Count Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 4px" }}>
-        <span style={{ fontSize: "12px", color: "var(--text-subtle)", fontFamily: "monospace" }}>
+      <div role="status" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 4px" }}>
+        <span style={{ fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>
           Showing <strong style={{ color: "#ffffff" }}>{filteredMaps.length}</strong> maps ({totalRankedTracks} ranked {mode === "vanilla" ? "Vanilla" : "Classic"} {runType.toUpperCase()} tracks)
         </span>
       </div>
@@ -476,7 +485,7 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
         >
           <div style={{ fontSize: "28px", marginBottom: "8px" }}>🔍</div>
           <h4 style={{ fontSize: "15px", color: "#ffffff", margin: "0 0 6px 0" }}>No maps matched your filter</h4>
-          <p style={{ fontSize: "12px", margin: 0 }}>
+          <p style={{ fontSize: "var(--type-body)", margin: 0 }}>
             Try clearing selected tiers or adjusting your search keyword.
           </p>
           <button
@@ -488,7 +497,7 @@ export function MapsBrowser({ maps }: { maps: KzMap[] }) {
               setIncludeUnranked(false);
               setRunType("tp");
             }}
-            style={{ marginTop: "14px", padding: "6px 14px", fontSize: "12px" }}
+            style={{ marginTop: "14px", padding: "6px 14px", fontSize: "var(--type-body)" }}
           >
             Clear All Filters
           </button>

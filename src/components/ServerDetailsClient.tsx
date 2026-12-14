@@ -189,9 +189,8 @@ export function ServerDetailsClient({
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "5px",
-                  fontSize: "11px",
+                  fontSize: "var(--type-small)",
                   fontWeight: 700,
-                  fontFamily: "monospace",
                   padding: "2px 8px",
                   borderRadius: "999px",
                   background: isOnline ? "rgba(34, 197, 94, 0.12)" : "rgba(239, 68, 68, 0.12)",
@@ -212,7 +211,7 @@ export function ServerDetailsClient({
               </span>
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "12.5px", color: "var(--text-subtle)", fontFamily: "monospace" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>
               <span>{server.host}:{server.port}</span>
               <span>•</span>
               <span>{geo.region || geo.countryCode}</span>
@@ -243,7 +242,7 @@ export function ServerDetailsClient({
               border: `1px solid ${isFav ? "rgba(234, 179, 8, 0.4)" : "var(--border)"}`,
               borderRadius: "var(--radius-sm)",
               color: isFav ? "rgb(250, 204, 21)" : "var(--text-muted)",
-              fontSize: "12.5px",
+              fontSize: "var(--type-body)",
               fontWeight: 700,
               cursor: "pointer",
               transition: "all 0.15s ease",
@@ -265,9 +264,8 @@ export function ServerDetailsClient({
               border: `1px solid ${isCopied ? "rgba(34, 197, 94, 0.5)" : "var(--border)"}`,
               borderRadius: "var(--radius-sm)",
               color: isCopied ? "rgb(34, 197, 94)" : "var(--text)",
-              fontSize: "12.5px",
+              fontSize: "var(--type-body)",
               fontWeight: 700,
-              fontFamily: "monospace",
               cursor: "pointer",
               transition: "all 0.15s ease",
             }}
@@ -287,8 +285,8 @@ export function ServerDetailsClient({
               background: "var(--user-blue)",
               border: "1px solid rgba(255, 255, 255, 0.15)",
               borderRadius: "var(--radius-sm)",
-              color: "#ffffff",
-              fontSize: "13px",
+              color: "#0b1828",
+              fontSize: "var(--type-control)",
               fontWeight: 700,
               textDecoration: "none",
               cursor: "pointer",
@@ -306,7 +304,7 @@ export function ServerDetailsClient({
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(420px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))",
           gap: "24px",
           alignItems: "start",
         }}
@@ -331,20 +329,19 @@ export function ServerDetailsClient({
               justifyContent: "space-between",
             }}
           >
-            <span style={{ fontSize: "11px", fontFamily: "monospace", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--text-subtle)", fontWeight: 700 }}>
+            <span style={{ fontSize: "var(--type-small)", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--text-subtle)", fontWeight: 700 }}>
               CURRENT ROTATING MAP
             </span>
 
             {tierInfo && tierInfo.level > 0 && (
               <span
                 style={{
-                  fontSize: "11px",
+                  fontSize: "var(--type-small)",
                   fontWeight: 800,
                   color: "#ffffff",
-                  backgroundColor: tierInfo.color,
+                  backgroundColor: `color-mix(in srgb, ${tierInfo.color} 40%, var(--bg))`,
                   padding: "2px 8px",
                   borderRadius: "3px",
-                  fontFamily: "monospace",
                 }}
               >
                 {tierInfo.short} · {tierInfo.label}
@@ -392,7 +389,7 @@ export function ServerDetailsClient({
                 {currentMap}
               </span>
               {mapData?.mappers && mapData.mappers.length > 0 && (
-                <span style={{ fontSize: "12px", color: "rgba(255, 255, 255, 0.7)" }}>
+                <span style={{ fontSize: "var(--type-body)", color: "rgba(255, 255, 255, 0.7)" }}>
                   by {mapData.mappers.map((a: { name: string }) => a.name).join(", ")}
                 </span>
               )}
@@ -411,8 +408,8 @@ export function ServerDetailsClient({
             }}
           >
             <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-              <span style={{ fontSize: "12px", color: "var(--text-subtle)" }}>Map Status:</span>
-              <span style={{ fontSize: "13px", fontWeight: 600, color: "#ffffff" }}>
+              <span style={{ fontSize: "var(--type-body)", color: "var(--text-subtle)" }}>Map Status:</span>
+              <span style={{ fontSize: "var(--type-control)", fontWeight: 600, color: "#ffffff" }}>
                 {mapData ? "Official Global Map" : (server.a2s_info?.current_map_info?.global_state || "Workshop Map")}
               </span>
             </div>
@@ -430,7 +427,7 @@ export function ServerDetailsClient({
                   border: "1px solid var(--border)",
                   borderRadius: "var(--radius-sm)",
                   color: "#ffffff",
-                  fontSize: "12.5px",
+                  fontSize: "var(--type-body)",
                   fontWeight: 600,
                   textDecoration: "none",
                   transition: "background 0.15s ease",
@@ -465,13 +462,12 @@ export function ServerDetailsClient({
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ fontSize: "11px", fontFamily: "monospace", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--text-subtle)", fontWeight: 700 }}>
+              <span style={{ fontSize: "var(--type-small)", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--text-subtle)", fontWeight: 700 }}>
                 LIVE CONNECTED PLAYERS
               </span>
               <span
                 style={{
-                  fontSize: "12px",
-                  fontFamily: "monospace",
+                  fontSize: "var(--type-body)",
                   fontWeight: 700,
                   color: numPlayers > 0 ? "rgb(34, 197, 94)" : "var(--text-subtle)",
                 }}
@@ -490,8 +486,7 @@ export function ServerDetailsClient({
                 background: "none",
                 border: "none",
                 color: "var(--text-muted)",
-                fontSize: "12px",
-                fontFamily: "monospace",
+                fontSize: "var(--type-body)",
                 cursor: "pointer",
                 padding: "2px 6px",
                 borderRadius: "3px",
@@ -532,7 +527,7 @@ export function ServerDetailsClient({
                     animation: "spin 0.8s linear infinite",
                   }}
                 />
-                <div style={{ fontSize: "12.5px", color: "var(--text-muted)", fontFamily: "monospace" }}>
+                <div style={{ fontSize: "var(--type-body)", color: "var(--text-muted)" }}>
                   Querying live server players...
                 </div>
               </div>
@@ -550,7 +545,7 @@ export function ServerDetailsClient({
                   <tbody>
                     {playerData!.players!.map((p, idx) => (
                       <tr key={`${p.index}-${p.name}-${idx}`}>
-                        <td className="mono" style={{ textAlign: "center", color: "var(--text-subtle)", fontSize: "12px" }}>
+                        <td className="mono" style={{ textAlign: "center", color: "var(--text-subtle)", fontSize: "var(--type-body)" }}>
                           {idx + 1}
                         </td>
                         <td style={{ fontWeight: 600, color: "#ffffff" }}>
@@ -559,10 +554,10 @@ export function ServerDetailsClient({
                             <span>{p.name}</span>
                           </span>
                         </td>
-                        <td className="mono" style={{ textAlign: "right", color: "var(--text-muted)", fontSize: "12px" }}>
+                        <td className="mono" style={{ textAlign: "right", color: "var(--text-muted)", fontSize: "var(--type-body)" }}>
                           {formatDuration(p.duration)}
                         </td>
-                        <td className="mono" style={{ textAlign: "right", color: "var(--text-subtle)", fontSize: "12px" }}>
+                        <td className="mono" style={{ textAlign: "right", color: "var(--text-subtle)", fontSize: "var(--type-body)" }}>
                           {p.score}
                         </td>
                       </tr>
@@ -589,7 +584,7 @@ export function ServerDetailsClient({
                 <div style={{ fontSize: "16px", fontWeight: 700, color: "#ffffff" }}>
                   {numPlayers} {numPlayers === 1 ? "Player" : "Players"} Active
                 </div>
-                <div style={{ fontSize: "12.5px", maxWidth: "340px", color: "var(--text-muted)", lineHeight: 1.5 }}>
+                <div style={{ fontSize: "var(--type-body)", maxWidth: "340px", color: "var(--text-muted)", lineHeight: 1.5 }}>
                   This server hides or restricts public player names in query responses. Active players can be viewed directly in-game on the scoreboard.
                 </div>
               </div>
@@ -609,7 +604,7 @@ export function ServerDetailsClient({
               >
                 <div style={{ fontSize: "28px" }}>👥</div>
                 <div style={{ fontSize: "14px", fontWeight: 600, color: "var(--text)" }}>No Active Players</div>
-                <div style={{ fontSize: "12.5px", maxWidth: "260px" }}>
+                <div style={{ fontSize: "var(--type-body)", maxWidth: "260px" }}>
                   This server is currently empty. Connect and be the first to set a time on {currentMap}!
                 </div>
               </div>
@@ -632,7 +627,7 @@ export function ServerDetailsClient({
                 <div style={{ fontSize: "16px", fontWeight: 700, color: "#ffffff" }}>
                   {numPlayers} {numPlayers === 1 ? "Player" : "Players"} Connected
                 </div>
-                <div style={{ fontSize: "12.5px", maxWidth: "340px", color: "var(--text-muted)", lineHeight: 1.5 }}>
+                <div style={{ fontSize: "var(--type-body)", maxWidth: "340px", color: "var(--text-muted)", lineHeight: 1.5 }}>
                   Live player details could not be retrieved (server query timed out or refused connection). Check in-game via console or scoreboard.
                 </div>
               </div>

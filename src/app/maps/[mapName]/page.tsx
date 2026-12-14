@@ -88,7 +88,7 @@ export default async function MapPage({
           marginBottom: "16px",
         }}
       >
-        <div className="page-eyebrow" style={{ margin: 0, fontSize: "12px" }}>
+        <div className="page-eyebrow" style={{ margin: 0, fontSize: "var(--type-body)" }}>
           <Link href="/maps" style={{ textDecoration: "none", color: "var(--user-blue)", fontWeight: 700 }}>
             ← MAPS
           </Link>{" "}
@@ -102,7 +102,7 @@ export default async function MapPage({
               target="_blank"
               rel="noreferrer"
               href={`https://steamcommunity.com/sharedfiles/filedetails/?id=${map.workshop_id}`}
-              style={{ padding: "5px 12px", fontSize: "11.5px", fontWeight: 600 }}
+              style={{ padding: "5px 12px", fontSize: "var(--type-small)", fontWeight: 600 }}
             >
               Steam Workshop ↗
             </a>
@@ -110,7 +110,7 @@ export default async function MapPage({
           <Link
             className="btn-minimal"
             href="/maps"
-            style={{ padding: "5px 12px", fontSize: "11.5px", fontWeight: 600 }}
+            style={{ padding: "5px 12px", fontSize: "var(--type-small)", fontWeight: 600 }}
           >
             All Maps →
           </Link>
@@ -162,11 +162,11 @@ export default async function MapPage({
                   <span
                     className="tag-badge"
                     style={{
-                      backgroundColor: tierInfo.color,
+                      backgroundColor: `color-mix(in srgb, ${tierInfo.color} 40%, var(--bg))`,
                       borderColor: tierInfo.color,
                       color: "#ffffff",
                       fontWeight: 800,
-                      fontSize: "11px",
+                      fontSize: "var(--type-small)",
                       padding: "3px 9px",
                       borderRadius: "4px",
                     }}
@@ -177,9 +177,8 @@ export default async function MapPage({
                 <span
                   className="tag-badge"
                   style={{
-                    fontSize: "11px",
+                    fontSize: "var(--type-small)",
                     padding: "3px 9px",
-                    fontFamily: "monospace",
                     color: "#ffffff",
                     borderColor: "var(--border)",
                     background: "rgba(255, 255, 255, 0.04)",
@@ -194,7 +193,7 @@ export default async function MapPage({
             {/* Spaced-Out Course Track Subtitle */}
             <div style={{ fontSize: "14px", color: "var(--text-subtle)", marginTop: "2px" }}>
               Course: <strong style={{ color: "#ffffff", fontWeight: 700 }}>{selectedCourse.name}</strong>{" "}
-              <span style={{ opacity: 0.7, fontFamily: "monospace", fontSize: "12px" }}>
+              <span style={{ opacity: 0.7, fontSize: "var(--type-body)" }}>
                 ({courseIndex === 1 && map.courses.length === 1 ? "Main Track" : `Stage ${courseIndex} of ${map.courses.length}`})
               </span>
             </div>
@@ -219,14 +218,14 @@ export default async function MapPage({
             }}
           >
             <div className="stat-card" style={{ padding: "12px 16px", height: "82px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "4px" }}>
-              <span className="stat-label" style={{ fontSize: "10.5px", letterSpacing: "0.06em" }}>World Record</span>
+              <span className="stat-label" style={{ fontSize: "var(--type-caption)", letterSpacing: "0.06em" }}>World Record</span>
               <span className="stat-value" style={{ color: "rgb(251, 191, 36)", fontSize: "17px", fontWeight: 800 }}>
                 {formatTime(wrRecord?.time)}
               </span>
             </div>
 
             <div className="stat-card" style={{ padding: "12px 16px", height: "82px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "4px" }}>
-              <span className="stat-label" style={{ fontSize: "10.5px", letterSpacing: "0.06em" }}>WR Holder</span>
+              <span className="stat-label" style={{ fontSize: "var(--type-caption)", letterSpacing: "0.06em" }}>WR Holder</span>
               {wrRecord?.player?.id ? (
                 <Link
                   href={`/profile/${encodeURIComponent(wrRecord.player.id)}?mode=${mode}`}
@@ -257,14 +256,14 @@ export default async function MapPage({
             </div>
 
             <div className="stat-card" style={{ padding: "12px 16px", height: "82px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "4px" }}>
-              <span className="stat-label" style={{ fontSize: "10.5px", letterSpacing: "0.06em" }}>Total Times</span>
+              <span className="stat-label" style={{ fontSize: "var(--type-caption)", letterSpacing: "0.06em" }}>Total Times</span>
               <span className="stat-value" style={{ fontSize: "17px", fontWeight: 800 }}>
                 {records.total}
               </span>
             </div>
 
             <div className="stat-card" style={{ padding: "12px 16px", height: "82px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "4px" }}>
-              <span className="stat-label" style={{ fontSize: "10.5px", letterSpacing: "0.06em" }}>Difficulty</span>
+              <span className="stat-label" style={{ fontSize: "var(--type-caption)", letterSpacing: "0.06em" }}>Difficulty</span>
               <span
                 className="stat-value"
                 style={{
@@ -289,7 +288,7 @@ export default async function MapPage({
           <h2 style={{ fontSize: "15px", fontWeight: 700, color: "#ffffff", margin: 0, letterSpacing: "-0.01em" }}>
             Leaderboard · {leaderboard === "overall" ? "Overall (Any TP)" : "Pro (0 Teleports)"}
           </h2>
-          <span style={{ fontSize: "11px", fontFamily: "monospace", color: "var(--text-subtle)" }}>
+          <span style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)" }}>
             SHOWING {records.values.length} OF {records.total} RECORDS
           </span>
         </div>

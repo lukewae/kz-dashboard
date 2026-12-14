@@ -93,7 +93,6 @@ export default async function ProfilePage({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontFamily: "monospace",
                 fontSize: "26px",
                 color: "var(--text-subtle)",
               }}
@@ -112,13 +111,12 @@ export default async function ProfilePage({
             {/* Custom Rank Badge */}
             <span
               style={{
-                backgroundColor: rankInfo.color,
+                backgroundColor: `color-mix(in srgb, ${rankInfo.color} 40%, var(--bg))`,
                 border: `1px solid ${rankInfo.color}`,
                 color: "#ffffff",
                 borderRadius: "var(--radius-sm)",
                 padding: "4px 10px",
-                fontSize: "11.5px",
-                fontFamily: "ui-monospace, monospace",
+                fontSize: "var(--type-small)",
                 fontWeight: 800,
                 letterSpacing: "0.05em",
                 textTransform: "uppercase",
@@ -130,11 +128,11 @@ export default async function ProfilePage({
           </div>
 
           <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
-            <span className="tag-badge" style={{ fontSize: "12px", padding: "4px 10px" }}>
+            <span className="tag-badge" style={{ fontSize: "var(--type-body)", padding: "4px 10px" }}>
               {steamId}
             </span>
             {player?.first_joined_at && (
-              <span className="tag-badge" style={{ fontSize: "12px", padding: "4px 10px" }}>
+              <span className="tag-badge" style={{ fontSize: "var(--type-body)", padding: "4px 10px" }}>
                 JOINED {formatDate(player.first_joined_at)}
               </span>
             )}
@@ -149,7 +147,7 @@ export default async function ProfilePage({
               target="_blank"
               rel="noreferrer"
               href={profileUrl}
-              style={{ padding: "8px 16px", fontSize: "12px" }}
+              style={{ padding: "8px 16px", fontSize: "var(--type-body)" }}
             >
               Steam Community Profile ↗
             </a>

@@ -107,7 +107,7 @@ export function MapCard({
               >
                 {map.name}
               </div>
-              <div style={{ fontSize: "11px", color: "#71717a", fontFamily: "ui-monospace, monospace" }}>
+              <div style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)" }}>
                 ID #{map.id} · {coursesMeta.length} {coursesMeta.length === 1 ? "COURSE" : "COURSES"}
               </div>
             </div>
@@ -127,7 +127,7 @@ export function MapCard({
           >
             {map.name}
           </Link>
-          <div style={{ fontSize: "11px", color: "var(--text-subtle)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+          <div style={{ fontSize: "var(--type-small)", color: "var(--text-subtle)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             {mapperNames}
           </div>
         </div>
@@ -183,13 +183,12 @@ export function MapCard({
                   {cm.tierInfo.short !== "—" && (
                     <span
                       style={{
-                        fontSize: "9px",
+                        fontSize: "var(--type-caption)",
                         fontWeight: 800,
                         color: "#ffffff",
-                        backgroundColor: cm.tierInfo.color,
+                        backgroundColor: `color-mix(in srgb, ${cm.tierInfo.color} 40%, var(--bg))`,
                         padding: "0 3px",
                         borderRadius: "2px",
-                        fontFamily: "ui-monospace, monospace",
                         lineHeight: 1.2,
                         flexShrink: 0,
                       }}
@@ -201,10 +200,9 @@ export function MapCard({
                   {/* Course Track Name */}
                   <span
                     style={{
-                      fontSize: "10.5px",
+                      fontSize: "var(--type-caption)",
                       color: isMatch ? "#ffffff" : "var(--text)",
                       fontWeight: isMatch ? 700 : 500,
-                      fontFamily: "ui-monospace, monospace",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
                       whiteSpace: "nowrap",

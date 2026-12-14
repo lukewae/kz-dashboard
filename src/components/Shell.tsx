@@ -1,7 +1,8 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { House, Map, Trophy, Server, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { UserSteamInput } from "@/components/UserSteamInput";
@@ -9,6 +10,7 @@ import { useUserSteamId } from "@/lib/useUserSteamId";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const menuTrigger = useRef<HTMLButtonElement>(null);
   const { userSteamId } = useUserSteamId();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -19,13 +21,17 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   // Lock body scroll when mobile fullscreen menu is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!mobileMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    const trigger = menuTrigger.current;
+    const desktop = window.matchMedia("(min-width: 861px)");
+    const closeOnDesktop = () => { if (desktop.matches) setMobileMenuOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      desktop.removeEventListener("change", closeOnDesktop);
+      document.body.style.overflow = previousOverflow;
+      trigger?.focus();
     };
   }, [mobileMenuOpen]);
 
@@ -36,8 +42,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main" inert={mobileMenuOpen}>Skip to content</a>
       {/* Mobile Header Bar */}
-      <header className="mobile-header">
+      <header inert={mobileMenuOpen} className="mobile-header">
         <Link
           className="brand-title"
           href="/"
@@ -63,6 +70,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
+          ref={menuTrigger}
+          aria-expanded={mobileMenuOpen}
           aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
           style={{
             background: "rgba(255, 255, 255, 0.06)",
@@ -74,7 +83,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             display: "flex",
             alignItems: "center",
             gap: "6px",
-            fontSize: "13px",
+            fontSize: "var(--type-control)",
             fontWeight: 600,
           }}
         >
@@ -87,6 +96,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
       {mobileMenuOpen && (
         <div
           className="mobile-fullscreen-menu"
+          role="dialog" aria-modal="true" aria-label="Navigation"
+          onKeyDown={event => { if (event.key === "Escape") setMobileMenuOpen(false); }}
           style={{
             position: "fixed",
             inset: 0,
@@ -123,7 +134,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
-              aria-label="Close menu"
+              autoFocus aria-label="Close menu"
               style={{
                 background: "rgba(255, 255, 255, 0.08)",
                 border: "1px solid var(--border)",
@@ -149,52 +160,57 @@ export function Shell({ children }: { children: React.ReactNode }) {
             }}
           >
             <Link
+              aria-current={pathname === "/" ? "page" : undefined}
               className={`mobile-nav-link ${pathname === "/" ? "active" : ""}`}
               href="/"
               onClick={() => setMobileMenuOpen(false)}
             >
               <span style={{ fontSize: "18px", fontWeight: 700 }}>Home</span>
-              <span style={{ color: "var(--text-subtle)", fontSize: "12px" }}>Dashboard & Stats</span>
+              <span style={{ color: "var(--text-subtle)", fontSize: "var(--type-body)" }}>Dashboard & Stats</span>
             </Link>
 
             <Link
+              aria-current={pathname === "/maps" || pathname.startsWith("/maps/") ? "page" : undefined}
               className={`mobile-nav-link ${pathname === "/maps" || pathname.startsWith("/maps/") ? "active" : ""}`}
               href="/maps"
               onClick={() => setMobileMenuOpen(false)}
             >
               <span style={{ fontSize: "18px", fontWeight: 700 }}>All Maps</span>
-              <span style={{ color: "var(--text-subtle)", fontSize: "12px" }}>Browse & Search Catalog</span>
+              <span style={{ color: "var(--text-subtle)", fontSize: "var(--type-body)" }}>Browse & Search Catalog</span>
             </Link>
 
             <Link
+              aria-current={pathname === "/leaderboards" ? "page" : undefined}
               className={`mobile-nav-link ${pathname === "/leaderboards" ? "active" : ""}`}
               href="/leaderboards"
               prefetch={false}
               onClick={() => setMobileMenuOpen(false)}
             >
               <span style={{ fontSize: "18px", fontWeight: 700 }}>Leaderboards</span>
-              <span style={{ color: "var(--text-subtle)", fontSize: "12px" }}>Global Rankings & WRs</span>
+              <span style={{ color: "var(--text-subtle)", fontSize: "var(--type-body)" }}>Global Rankings & WRs</span>
             </Link>
 
             <Link
+              aria-current={pathname === "/servers" ? "page" : undefined}
               className={`mobile-nav-link ${pathname === "/servers" ? "active" : ""}`}
               href="/servers"
               prefetch={false}
               onClick={() => setMobileMenuOpen(false)}
             >
               <span style={{ fontSize: "18px", fontWeight: 700 }}>Servers</span>
-              <span style={{ color: "var(--text-subtle)", fontSize: "12px" }}>Live Global CKZ Servers</span>
+              <span style={{ color: "var(--text-subtle)", fontSize: "var(--type-body)" }}>Live Global CKZ Servers</span>
             </Link>
 
             {userSteamId && (
               <Link
+                aria-current={isProfileActive ? "page" : undefined}
                 className={`mobile-nav-link ${isProfileActive ? "active" : ""}`}
                 href={`/profile/${encodeURIComponent(userSteamId)}`}
                 prefetch={false}
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <span style={{ fontSize: "18px", fontWeight: 700 }}>My Profile</span>
-                <span style={{ color: "var(--text-subtle)", fontSize: "12px" }}>Personal Bests & Progress</span>
+                <span style={{ color: "var(--text-subtle)", fontSize: "var(--type-body)" }}>Personal Bests & Progress</span>
               </Link>
             )}
           </nav>
@@ -224,8 +240,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                   alignItems: "center",
                   justifyContent: "space-between",
                   color: "var(--text-subtle)",
-                  fontSize: "12px",
-                  fontFamily: "ui-monospace, monospace",
+                  fontSize: "var(--type-body)",
                   textDecoration: "none",
                 }}
               >
@@ -259,42 +274,47 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <div className="sidebar-nav-label">Menu</div>
 
           <Link
+            aria-current={pathname === "/" ? "page" : undefined}
             className={`nav-link ${pathname === "/" ? "active" : ""}`}
             href="/"
           >
-            <span>Home</span>
+            <span><House size={18} aria-hidden="true" />Home</span>
           </Link>
 
           <Link
+            aria-current={pathname === "/maps" || pathname.startsWith("/maps/") ? "page" : undefined}
             className={`nav-link ${pathname === "/maps" || pathname.startsWith("/maps/") ? "active" : ""}`}
             href="/maps"
           >
-            <span>All Maps</span>
+            <span><Map size={18} aria-hidden="true" />All Maps</span>
           </Link>
 
           <Link
+            aria-current={pathname === "/leaderboards" ? "page" : undefined}
             className={`nav-link ${pathname === "/leaderboards" ? "active" : ""}`}
             href="/leaderboards"
             prefetch={false}
           >
-            <span>Leaderboards</span>
+            <span><Trophy size={18} aria-hidden="true" />Leaderboards</span>
           </Link>
 
           <Link
+            aria-current={pathname === "/servers" ? "page" : undefined}
             className={`nav-link ${pathname === "/servers" ? "active" : ""}`}
             href="/servers"
             prefetch={false}
           >
-            <span>Servers</span>
+            <span><Server size={18} aria-hidden="true" />Servers</span>
           </Link>
 
           {userSteamId && (
             <Link
+              aria-current={isProfileActive ? "page" : undefined}
               className={`nav-link ${isProfileActive ? "active" : ""}`}
               href={`/profile/${encodeURIComponent(userSteamId)}`}
               prefetch={false}
             >
-              <span>My Profile</span>
+              <span><UserRound size={18} aria-hidden="true" />My Profile</span>
             </Link>
           )}
         </nav>
@@ -314,8 +334,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 justifyContent: "space-between",
                 color: "var(--text-subtle)",
                 textDecoration: "none",
-                fontSize: "11px",
-                fontFamily: "ui-monospace, monospace",
+                fontSize: "var(--type-small)",
                 transition: "color 0.15s ease",
               }}
               onMouseEnter={(e) => {
@@ -338,14 +357,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 </svg>
                 <span>kz_dashboard</span>
               </div>
-              <span style={{ fontSize: "10px", opacity: 0.7 }}>@lukewae ↗</span>
+              <span style={{ fontSize: "var(--type-caption)", opacity: 0.7 }}>@lukewae ↗</span>
             </a>
           </div>
         </div>
       </aside>
 
       {/* Main Viewport */}
-      <main className="app-main">{children}</main>
+      <main id="main" tabIndex={-1} inert={mobileMenuOpen} className="app-main">{children}</main>
     </div>
   );
 }

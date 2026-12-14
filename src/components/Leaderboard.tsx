@@ -46,7 +46,7 @@ export function LeaderboardTable({
   }, [visibleSteamIds]);
 
   return (
-    <div className="table-container">
+    <div className="table-container" tabIndex={0}>
       <table className="records-table">
         <thead>
           <tr>
@@ -120,7 +120,7 @@ export function LeaderboardTable({
                             style={{ width: "100%", height: "100%", objectFit: "cover" }}
                           />
                         ) : (
-                          <span style={{ fontSize: "10px", fontFamily: "monospace", color: "var(--text-subtle)", fontWeight: 700 }}>
+                          <span style={{ fontSize: "var(--type-caption)", color: "var(--text-subtle)", fontWeight: 700 }}>
                             {displayName.slice(0, 1).toUpperCase()}
                           </span>
                         )}
@@ -147,7 +147,7 @@ export function LeaderboardTable({
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          fontSize: "10px",
+                          fontSize: "var(--type-caption)",
                           color: "var(--text-subtle)",
                         }}
                       >
@@ -169,7 +169,7 @@ export function LeaderboardTable({
                     ? new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(points)
                     : "—"}
                 </td>
-                <td style={{ maxWidth: "210px", overflow: "hidden", textOverflow: "ellipsis", fontSize: "12.5px" }}>
+                <td style={{ maxWidth: "210px", overflow: "hidden", textOverflow: "ellipsis", fontSize: "var(--type-body)" }}>
                   {r.server?.name ?? "—"}
                 </td>
                 <td style={{ textAlign: "center", width: "65px", paddingRight: "20px" }}>
@@ -196,7 +196,7 @@ export function LeaderboardTable({
                       </svg>
                     </a>
                   ) : (
-                    <span style={{ color: "var(--text-subtle)", fontSize: "12px" }}>—</span>
+                    <span style={{ color: "var(--text-subtle)", fontSize: "var(--type-body)" }}>—</span>
                   )}
                 </td>
               </tr>
